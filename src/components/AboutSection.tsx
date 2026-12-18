@@ -2,105 +2,122 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { aboutContent, productPillars } from "@/data/content";
-import { Layers, Compass, Zap, Sparkles } from "lucide-react";
+import {
+  aboutContent,
+  credentialsContent,
+  productPillars,
+} from "@/data/content";
 
 export function AboutSection() {
   const { language } = useLanguage();
 
-  const getPillarIcon = (idx: number) => {
-    switch (idx) {
-      case 0:
-        return <Layers className="w-4 h-4 text-[#E05A36]" />;
-      case 1:
-        return <Compass className="w-4 h-4 text-[#E05A36]" />;
-      case 2:
-        return <Zap className="w-4 h-4 text-[#E05A36]" />;
-      default:
-        return <Sparkles className="w-4 h-4 text-[#E05A36]" />;
-    }
-  };
-
   return (
     <section
       id="about"
-      className="py-20 md:py-28 relative scroll-mt-20 border-t border-[#F4F1EA]/10"
+      className="border-t border-[#C3C8C1] bg-[#F5F3EE] scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-16">
-        {/* Editorial 2-Column Background & Philosophy Essay */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Left Column: Section Index & Editorial Lead */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#121210] border border-[#F4F1EA]/15 text-xs font-mono text-[#E05A36] uppercase tracking-widest">
-              <span>{aboutContent.sectionIndex}</span>
-            </div>
-
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F4F1EA] leading-tight">
-              {aboutContent.title[language]}
-            </h2>
-
-            <blockquote className="p-5 bg-[#121210] border-l-2 border-l-[#E05A36] border border-[#F4F1EA]/10 font-serif italic text-lg text-[#F4F1EA] leading-relaxed">
-              “{aboutContent.leadQuote[language]}”
-            </blockquote>
-          </div>
-
-          {/* Right Column: Narrative Paragraphs */}
-          <div className="lg:col-span-7 lg:border-l lg:border-[#F4F1EA]/12 lg:pl-10 space-y-5 text-base text-[#A6A29A] leading-relaxed">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#6E6A63]">
-              {`// ${aboutContent.sectionTag[language]}`}
-            </div>
-            {aboutContent.paragraphs[language].map((paragraph, idx) => (
-              <p key={idx} className="max-w-[70ch]">
-                {paragraph}
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-20 md:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column (4 cols): Background & Credentials Archival Folio */}
+          <div className="lg:col-span-4 bg-[#FBF9F4] border border-[#C3C8C1] p-7 sm:p-8 flex flex-col gap-8">
+            {/* Education */}
+            <div className="flex flex-col gap-4">
+              <p className="font-mono text-[11px] uppercase tracking-[1px] text-[#95492C]">
+                {credentialsContent.educationLabel[language]}
               </p>
-            ))}
-          </div>
-        </div>
 
-        {/* 3 Product Decision Pillars */}
-        <div id="philosophy" className="scroll-mt-24 pt-6">
-          <div className="flex items-center justify-between mb-6">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#E05A36]">
-              {language === "en"
-                ? "// OPERATING PRINCIPLES & DECISION HEURISTICS"
-                : "// PRINCIPIOS OPERATIVOS Y REGLAS DE DECISIÓN"}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#F4F1EA]/12 border border-[#F4F1EA]/15 bg-[#121210]/80">
-            {productPillars.map((pillar, idx) => (
-              <div
-                key={idx}
-                className="p-7 flex flex-col justify-between hover:bg-[#171714] transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="p-2 bg-[#0B0B0A] border border-[#F4F1EA]/15">
-                      {getPillarIcon(idx)}
-                    </div>
-                    <span className="font-mono text-sm font-bold text-[#E05A36]">
-                      [{pillar.number}]
+              <div className="flex flex-col divide-y divide-[#C3C8C1]/70">
+                {credentialsContent.education.map((edu, idx) => (
+                  <div key={idx} className="py-3.5 first:pt-0 last:pb-0 flex flex-col gap-1">
+                    <span className="font-headline text-[18px] leading-[24px] font-medium text-[#1B1C19]">
+                      {edu.degree[language]}
+                    </span>
+                    <span className="font-body text-[13px] text-[#434843]">
+                      {edu.institution}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#737872]">
+                      {edu.period}
                     </span>
                   </div>
+                ))}
+              </div>
+            </div>
 
-                  <div className="text-[11px] font-mono uppercase tracking-widest text-[#6E6A63] mb-2">
-                    {pillar.tag[language]}
-                  </div>
+            {/* Certifications */}
+            <div className="pt-6 border-t border-[#C3C8C1] flex flex-col gap-3">
+              <p className="font-mono text-[11px] uppercase tracking-[1px] text-[#273B2C]">
+                {credentialsContent.certificationsLabel[language]}
+              </p>
 
-                  <h3 className="text-xl font-semibold text-[#F4F1EA] mb-3 tracking-tight">
+              <ul className="flex flex-col gap-2.5">
+                {credentialsContent.certifications.map((cert, idx) => (
+                  <li
+                    key={idx}
+                    className="font-body text-[13px] leading-[20px] text-[#434843] pl-3 border-l border-[#C3C8C1]"
+                  >
+                    {cert[language]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Quiet CV Link */}
+            <div className="pt-4 border-t border-[#C3C8C1]">
+              <a
+                href="/cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center pb-0.5 font-body text-[14px] font-medium text-[#273B2C] border-b border-[#273B2C] hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms]"
+              >
+                {language === "en"
+                  ? "View full resume (PDF)"
+                  : "Ver currículum completo (PDF)"}
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column (7 cols, col-start-6): Editorial Quote, Prose & 3 Principles */}
+          <div className="lg:col-span-7 lg:col-start-6 flex flex-col gap-6 max-w-[65ch]">
+            <p className="font-mono text-[12px] uppercase tracking-[1.2px] text-[#273B2C]">
+              {language === "en"
+                ? "04 / About & Product Perspective"
+                : "04 / Sobre mí y Perspectiva de Producto"}
+            </p>
+
+            <blockquote className="font-display text-[28px] leading-[36px] md:text-[38px] md:leading-[46px] tracking-[-0.5px] font-normal text-[#1B1C19]">
+              “{aboutContent.leadQuote[language]}”
+            </blockquote>
+
+            <div className="flex flex-col gap-4 pt-2">
+              {aboutContent.paragraphs[language].map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="font-body text-[16px] leading-[27px] text-[#434843]"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            {/* 3 Numbered Product Principles */}
+            <div
+              id="philosophy"
+              className="scroll-mt-24 pt-8 mt-4 grid grid-cols-1 sm:grid-cols-3 gap-8 border-t border-[#C3C8C1]"
+            >
+              {productPillars.map((pillar, idx) => (
+                <div key={idx} className="flex flex-col gap-2">
+                  <span className="font-mono text-[12px] text-[#95492C]">
+                    {pillar.number}
+                  </span>
+                  <h3 className="font-headline text-[20px] leading-[28px] font-medium text-[#1B1C19]">
                     {pillar.title[language]}
                   </h3>
-
-                  <p className="text-xs sm:text-sm text-[#A6A29A] leading-relaxed mb-6">
+                  <p className="font-body text-[14px] leading-[22px] text-[#434843]">
                     {pillar.description[language]}
                   </p>
                 </div>
-
-                <div className="pt-4 border-t border-[#F4F1EA]/10 text-xs font-mono text-[#F4F1EA]/90">
-                  {pillar.tradeoffPrinciple[language]}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

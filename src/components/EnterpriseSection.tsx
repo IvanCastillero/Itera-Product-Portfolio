@@ -8,26 +8,13 @@ import {
   otherEnterpriseWork,
   talks,
 } from "@/data/content";
-import {
-  Briefcase,
-  CheckCircle2,
-  Presentation,
-  ChevronDown,
-  ChevronUp,
-  Target,
-  Compass,
-  Scale,
-  Lightbulb,
-} from "lucide-react";
 
 type FilterScope = "all" | "direct" | "co-led";
 
 export function EnterpriseSection() {
   const { language } = useLanguage();
   const [filterScope, setFilterScope] = useState<FilterScope>("all");
-  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({
-    "coe-reports": true,
-  });
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const toggleDossier = (id: string) => {
     setExpandedIds((prev) => ({
@@ -41,368 +28,266 @@ export function EnterpriseSection() {
     return project.leadershipType === filterScope;
   });
 
-  const getMetricToneClasses = (tone?: "emerald" | "amber" | "terracotta") => {
-    switch (tone) {
-      case "emerald":
-        return "text-emerald-400 border-emerald-500/25 bg-emerald-500/[0.05]";
-      case "amber":
-        return "text-amber-300 border-amber-500/25 bg-amber-500/[0.05]";
-      case "terracotta":
-        return "text-[#F26B43] border-[#E05A36]/30 bg-[#E05A36]/[0.06]";
-      default:
-        return "text-[#F4F1EA] border-[#F4F1EA]/15 bg-[#F4F1EA]/[0.03]";
-    }
-  };
-
   return (
     <section
       id="enterprise"
-      className="py-20 md:py-28 relative scroll-mt-20 border-t border-[#F4F1EA]/10"
+      className="border-t border-[#C3C8C1] bg-[#F5F3EE] scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
-        {/* Section Header + Scope Filter */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[#F4F1EA]/12">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#121210] border border-[#F4F1EA]/15 text-xs font-mono text-[#E05A36] uppercase tracking-widest mb-4">
-              <Briefcase className="w-3.5 h-3.5" />
-              <span>
-                {language === "en"
-                  ? "02 // ENTERPRISE EXPERIENCE"
-                  : "02 // EXPERIENCIA EMPRESARIAL"}
-              </span>
-            </div>
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-20 md:py-32">
+        {/* Section Header + Minimal Underline Filter */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 md:mb-24">
+          <div className="lg:col-span-8 flex flex-col gap-4">
+            <p className="font-mono text-[12px] uppercase tracking-[1.2px] text-[#273B2C]">
+              {language === "en"
+                ? "02 / Enterprise Experience"
+                : "02 / Experiencia Empresarial"}
+            </p>
 
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F4F1EA] mb-4">
-              {language === "en" ? (
-                <>
-                  Enterprise{" "}
-                  <span className="font-serif italic font-normal text-[#E05A36]">
-                    Solutions.
-                  </span>
-                </>
-              ) : (
-                <>
-                  Soluciones{" "}
-                  <span className="font-serif italic font-normal text-[#E05A36]">
-                    Empresariales.
-                  </span>
-                </>
-              )}
+            <h2 className="font-headline text-[30px] leading-[36px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19] max-w-3xl">
+              {language === "en"
+                ? "Enterprise solutions delivered across Central America, the Caribbean, South America, and Europe."
+                : "Soluciones empresariales entregadas en Centroamérica, el Caribe, Sudamérica y Europa."}
             </h2>
 
-            <p className="text-base text-[#A6A29A] leading-relaxed">
+            <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[65ch]">
               {enterpriseIntro[language]}
             </p>
           </div>
 
-          {/* Filter by Leadership Scope */}
+          {/* Minimalist Hairline Scope Filter */}
           <div
             role="group"
-            aria-label="Filter projects by leadership scope"
-            className="flex flex-wrap bg-[#121210] border border-[#F4F1EA]/15 p-1 gap-1 self-start lg:self-end shrink-0"
+            aria-label={
+              language === "en"
+                ? "Filter projects by leadership scope"
+                : "Filtrar proyectos por tipo de liderazgo"
+            }
+            className="lg:col-span-4 flex flex-wrap lg:justify-end items-center gap-5 font-mono text-[12px] tracking-[0.6px]"
           >
-            <button
-              onClick={() => setFilterScope("all")}
-              className={`px-3 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
-                filterScope === "all"
-                  ? "bg-[#E05A36] text-[#0B0B0A] font-bold"
-                  : "text-[#A6A29A] hover:text-[#F4F1EA]"
-              }`}
-            >
-              {language === "en" ? "All Projects (4)" : "Todos (4)"}
-            </button>
-            <button
-              onClick={() => setFilterScope("direct")}
-              className={`px-3 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
-                filterScope === "direct"
-                  ? "bg-[#E05A36] text-[#0B0B0A] font-bold"
-                  : "text-[#A6A29A] hover:text-[#F4F1EA]"
-              }`}
-            >
-              {language === "en" ? "Led End-to-End (3)" : "Liderados (3)"}
-            </button>
-            <button
-              onClick={() => setFilterScope("co-led")}
-              className={`px-3 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
-                filterScope === "co-led"
-                  ? "bg-[#E05A36] text-[#0B0B0A] font-bold"
-                  : "text-[#A6A29A] hover:text-[#F4F1EA]"
-              }`}
-            >
-              {language === "en" ? "Co-Led (1)" : "Co-Liderados (1)"}
-            </button>
+            {(
+              [
+                {
+                  key: "all",
+                  en: "All (4)",
+                  es: "Todos (4)",
+                },
+                {
+                  key: "direct",
+                  en: "Led End-to-End (3)",
+                  es: "Liderados (3)",
+                },
+                {
+                  key: "co-led",
+                  en: "Co-Led (1)",
+                  es: "Co-Liderados (1)",
+                },
+              ] as const
+            ).map((opt) => {
+              const active = filterScope === opt.key;
+              return (
+                <button
+                  key={opt.key}
+                  type="button"
+                  onClick={() => setFilterScope(opt.key)}
+                  aria-pressed={active}
+                  className={`pb-1 transition-colors duration-[180ms] cursor-pointer ${
+                    active
+                      ? "text-[#273B2C] border-b border-[#273B2C] font-medium"
+                      : "text-[#434843] hover:text-[#1B1C19]"
+                  }`}
+                >
+                  {opt[language]}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Case Studies Dossier Stack */}
-        <div className="space-y-10">
-          {filteredProjects.map((project) => {
+        {/* Alternating 12-Column Editorial Spreads */}
+        <div className="flex flex-col gap-20 md:gap-28">
+          {filteredProjects.map((project, idx) => {
             const isExpanded = Boolean(expandedIds[project.id]);
-            const isDirect = project.leadershipType === "direct";
+            const isFlipped = idx % 2 === 1;
+            const codeLabel =
+              language === "en"
+                ? project.code
+                : project.code.replace("PROJECT", "PROYECTO");
 
             return (
               <article
                 key={project.id}
-                className="surface-dossier crosshair-box border border-[#F4F1EA]/15 overflow-hidden"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-10 border-t border-[#C3C8C1] first:border-t-0 first:pt-0"
               >
-                {/* Top Dossier Classification Bar */}
-                <div className="px-6 sm:px-8 py-4 bg-[#0B0B0A]/90 border-b border-[#F4F1EA]/10 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-mono text-xs font-bold text-[#E05A36] tracking-wider">
-                      {language === "en" ? project.code : project.code.replace("PROJECT", "PROYECTO")}
-                    </span>
-                    <span className="text-[#6E6A63]">/</span>
-                    <span
-                      className={`px-2.5 py-0.5 text-[11px] font-mono border ${
-                        isDirect
-                          ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
-                          : "bg-amber-500/10 text-amber-300 border-amber-500/30"
-                      }`}
-                    >
+                {/* Archival PAR & Impact Folio (6 cols, alternates left/right on desktop) */}
+                <div
+                  className={`lg:col-span-6 bg-[#FBF9F4] border border-[#C3C8C1] p-6 sm:p-8 flex flex-col gap-6 ${
+                    isFlipped ? "lg:order-2 lg:col-start-7" : "lg:order-1"
+                  }`}
+                >
+                  {/* Top Classification Hairline */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#C3C8C1] font-mono text-[11px] uppercase tracking-[0.8px] text-[#434843]">
+                    <span className="text-[#273B2C]">
                       {project.leadershipBadge[language]}
                     </span>
-                    <span className="px-2.5 py-0.5 text-[11px] font-mono bg-[#F4F1EA]/[0.05] text-[#F4F1EA] border border-[#F4F1EA]/15">
-                      {project.statusBadge[language]}
-                    </span>
+                    <span>{project.statusBadge[language]}</span>
                   </div>
 
-                  <span className="text-xs font-mono text-[#A6A29A]">
-                    {project.category[language]}
-                  </span>
-                </div>
-
-                {/* Main Case Study Header & Quantitative Strip */}
-                <div className="p-6 sm:p-8">
-                  <div className="mb-8">
-                    <h3 className="text-2xl sm:text-3xl font-semibold text-[#F4F1EA] tracking-tight mb-2">
-                      {project.title[language]}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-mono text-[#E05A36]">
-                      {project.role[language]}
-                    </p>
-                  </div>
-
-                  {/* 3 Quantitative Impact Pillars for this Project */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                  {/* Key Quantitative Metrics Strip (Crimson Pro tabular-nums) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pb-6 border-b border-[#C3C8C1]">
                     {project.keyMetrics.map((km, mIdx) => (
-                      <div
-                        key={mIdx}
-                        className={`p-4 sm:p-5 border ${getMetricToneClasses(
-                          km.tone
-                        )}`}
-                      >
-                        <div className="font-mono text-2xl sm:text-3xl font-bold tracking-tight mb-1">
+                      <div key={mIdx} className="flex flex-col gap-1">
+                        <span
+                          className={`font-display text-[26px] leading-[30px] tracking-[-0.4px] tabular-nums ${
+                            km.tone === "amber"
+                              ? "text-[#95492C]"
+                              : km.tone === "emerald"
+                              ? "text-[#273B2C]"
+                              : "text-[#1B1C19]"
+                          }`}
+                        >
                           {km.value}
-                        </div>
-                        <div className="text-xs font-semibold text-[#F4F1EA] mb-1">
+                        </span>
+                        <span className="font-body text-[13px] font-medium text-[#1B1C19] leading-[18px]">
                           {km.label[language]}
-                        </div>
+                        </span>
                         {km.sublabel ? (
-                          <div className="text-[11px] font-mono text-[#A6A29A]">
+                          <span className="font-body text-[12px] text-[#434843] leading-[17px]">
                             {km.sublabel[language]}
-                          </div>
+                          </span>
                         ) : null}
                       </div>
                     ))}
                   </div>
 
-                  {/* PAR (Problem -> Action -> Result) 3-Column Breakdown */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-5 sm:p-6 bg-[#0B0B0A]/75 border border-[#F4F1EA]/10 mb-8">
-                    {/* P: Problem */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#E05A36]">
-                        <span className="px-1.5 py-0.5 bg-[#E05A36]/15 border border-[#E05A36]/30 font-bold">
-                          P
-                        </span>
-                        <span>
-                          {language === "en"
-                            ? "01. Problem & Friction"
-                            : "01. Problema y Fricción"}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#A6A29A] leading-relaxed">
+                  {/* Clean Hairline-Separated PAR Summary */}
+                  <div className="flex flex-col divide-y divide-[#C3C8C1]/70">
+                    <div className="pb-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.8px] text-[#95492C]">
+                        {language === "en" ? "Problem" : "Problema"}
+                      </span>
+                      <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#434843]">
                         {project.problem[language]}
                       </p>
                     </div>
 
-                    {/* A: Action */}
-                    <div className="space-y-2 lg:border-l lg:border-[#F4F1EA]/10 lg:pl-6">
-                      <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#F4F1EA]">
-                        <span className="px-1.5 py-0.5 bg-[#F4F1EA]/10 border border-[#F4F1EA]/25 font-bold">
-                          A
-                        </span>
-                        <span>
-                          {language === "en"
-                            ? "02. Action & Strategy"
-                            : "02. Acción y Ejecución"}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#A6A29A] leading-relaxed">
+                    <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.8px] text-[#1B1C19]">
+                        {language === "en" ? "Action" : "Acción"}
+                      </span>
+                      <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#434843]">
                         {project.action[language]}
                       </p>
                     </div>
 
-                    {/* R: Result */}
-                    <div className="space-y-2 lg:border-l lg:border-[#F4F1EA]/10 lg:pl-6">
-                      <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-emerald-400">
-                        <span className="px-1.5 py-0.5 bg-emerald-500/15 border border-emerald-500/30 font-bold">
-                          R
-                        </span>
-                        <span>
-                          {language === "en"
-                            ? "03. Measured Result"
-                            : "03. Resultado Medible"}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#F4F1EA] leading-relaxed font-medium">
+                    <div className="pt-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.8px] text-[#273B2C]">
+                        {language === "en" ? "Result" : "Resultado"}
+                      </span>
+                      <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#1B1C19] font-medium">
                         {project.resultSummary[language]}
                       </p>
                     </div>
                   </div>
 
-                  {/* Key Executive Highlights + Frameworks Row */}
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-8 space-y-2.5">
-                      <div className="text-[11px] font-mono uppercase tracking-widest text-[#6E6A63]">
-                        {language === "en"
-                          ? "// KEY DELIVERABLES & IMPACT SUMMARY"
-                          : "// ENTREGABLES Y RESUMEN DE IMPACTO"}
-                      </div>
-                      {project.highlights[language].map((hl, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F4F1EA]/90 leading-relaxed"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-[#E05A36] shrink-0 mt-0.5" />
-                          <span>{hl}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="lg:col-span-4 space-y-3 lg:border-l lg:border-[#F4F1EA]/10 lg:pl-6">
-                      <div className="text-[11px] font-mono uppercase tracking-widest text-[#6E6A63]">
-                        {language === "en"
-                          ? "// METHODS & FRAMEWORKS"
-                          : "// METODOLOGÍAS Y MARCOS"}
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.frameworks.map((fw, idx) => (
-                          <span
-                            key={idx}
-                            className="px-2.5 py-1 text-xs bg-[#0B0B0A] border border-[#F4F1EA]/12 text-[#A6A29A] font-mono"
-                          >
-                            {fw}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  {/* Quiet Frameworks Line */}
+                  <p className="pt-4 border-t border-[#C3C8C1] font-mono text-[12px] leading-[18px] text-[#434843]">
+                    {project.frameworks.join(" · ")}
+                  </p>
                 </div>
 
-                {/* Interactive PM Thinking Dossier Toggle Button */}
-                <div className="border-t border-[#F4F1EA]/12 bg-[#0B0B0A]/60">
-                  <button
-                    onClick={() => toggleDossier(project.id)}
-                    aria-expanded={isExpanded}
-                    className="w-full px-6 sm:px-8 py-3.5 flex items-center justify-between text-left hover:bg-[#F4F1EA]/[0.03] transition-colors cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#E05A36]">
-                      <Scale className="w-3.5 h-3.5" />
+                {/* Editorial Narrative Column (5 cols) */}
+                <div
+                  className={`lg:col-span-5 flex flex-col gap-5 ${
+                    isFlipped
+                      ? "lg:order-1 lg:col-start-1"
+                      : "lg:order-2 lg:col-start-8"
+                  }`}
+                >
+                  <span className="font-mono text-[12px] uppercase tracking-[0.8px] text-[#95492C]">
+                    {codeLabel} · {project.category[language]}
+                  </span>
+
+                  <h3 className="font-headline text-[28px] leading-[36px] font-medium text-[#1B1C19] tracking-[-0.25px]">
+                    {project.title[language]}
+                  </h3>
+
+                  <p className="font-mono text-[12px] leading-[18px] text-[#273B2C]">
+                    {project.role[language]}
+                  </p>
+
+                  {/* Key Contributions List */}
+                  <ul className="flex flex-col gap-3 pt-1">
+                    {project.highlights[language].map((hl, hIdx) => (
+                      <li
+                        key={hIdx}
+                        className="font-body text-[15px] leading-[25px] text-[#434843] pl-4 border-l border-[#C3C8C1]"
+                      >
+                        {hl}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Quiet Underlined PM Discovery & Trade-off Toggle */}
+                  <div className="pt-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleDossier(project.id)}
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-2 pb-1 font-body text-[14px] font-medium text-[#273B2C] border-b border-[#273B2C] hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms] cursor-pointer"
+                    >
                       <span>
                         {isExpanded
                           ? language === "en"
-                            ? "Hide PM Thought Process (Research, Decisions, Trade-offs & Learnings)"
-                            : "Ocultar Proceso de Pensamiento PM (Investigación, Trade-offs y Aprendizajes)"
+                            ? "Hide PM trade-off & discovery note"
+                            : "Ocultar decisión PM y descubrimiento"
                           : language === "en"
-                          ? "Inspect PM Thought Process (Research, Decisions, Trade-offs & Learnings)"
-                          : "Inspeccionar Pensamiento PM (Investigación, Decisiones, Trade-offs y Aprendizajes)"}
+                          ? "PM trade-off & discovery note"
+                          : "Decisión PM y descubrimiento"}
                       </span>
-                    </span>
-                    <span className="flex items-center gap-1 text-xs font-mono text-[#A6A29A]">
-                      <span>
-                        {isExpanded
-                          ? language === "en" ? "CLOSE" : "CERRAR"
-                          : language === "en" ? "EXPAND" : "EXPANDIR"}
+                      <span className="font-mono text-[11px]">
+                        {isExpanded ? "−" : "+"}
                       </span>
-                      {isExpanded ? (
-                        <ChevronUp className="w-4 h-4 text-[#E05A36]" />
-                      ) : (
-                        <ChevronDown className="w-4 h-4 text-[#E05A36]" />
-                      )}
-                    </span>
-                  </button>
+                    </button>
+                  </div>
 
-                  {/* Expanded PM Dossier Content */}
+                  {/* Expanded Quiet Editorial Note */}
                   {isExpanded ? (
-                    <div className="p-6 sm:p-8 border-t border-[#F4F1EA]/10 bg-[#0B0B0A] grid grid-cols-1 md:grid-cols-2 gap-6">
-                      {/* Goal */}
-                      <div className="p-5 bg-[#121210] border border-[#F4F1EA]/10 space-y-2">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#F4F1EA]">
-                          <Target className="w-4 h-4 text-[#E05A36]" />
-                          <span>
-                            {language === "en"
-                              ? "Product Goal & Success Criteria"
-                              : "Objetivo de Producto y Criterio de Éxito"}
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#A6A29A] leading-relaxed">
-                          {project.dossier.goal[language]}
+                    <div className="pt-5 border-t border-[#C3C8C1] flex flex-col gap-5">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.8px] text-[#273B2C] mb-1">
+                          {language === "en"
+                            ? "Goal & Discovery"
+                            : "Objetivo y Descubrimiento"}
                         </p>
-                      </div>
-
-                      {/* User Research & Discovery */}
-                      <div className="p-5 bg-[#121210] border border-[#F4F1EA]/10 space-y-2">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#F4F1EA]">
-                          <Compass className="w-4 h-4 text-[#E05A36]" />
-                          <span>
-                            {language === "en"
-                              ? "User Research & Operational Discovery"
-                              : "Investigación de Usuarios y Descubrimiento"}
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#A6A29A] leading-relaxed">
+                        <p className="font-body text-[14px] leading-[22px] text-[#434843]">
+                          {project.dossier.goal[language]}{" "}
                           {project.dossier.researchAndDiscovery[language]}
                         </p>
                       </div>
 
-                      {/* Key Product Decisions & Trade-offs */}
-                      <div className="p-5 bg-[#121210] border border-[#F4F1EA]/10 space-y-3 md:col-span-2">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#E05A36]">
-                          <Scale className="w-4 h-4" />
-                          <span>
-                            {language === "en"
-                              ? "Key Product Decisions & Trade-offs"
-                              : "Decisiones Clave y Trade-offs de Producto"}
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <p className="font-mono text-[11px] uppercase tracking-[0.8px] text-[#95492C] mb-2">
+                          {language === "en"
+                            ? "Key Decisions & Trade-offs"
+                            : "Decisiones Clave y Trade-offs"}
+                        </p>
+                        <ul className="flex flex-col gap-2">
                           {project.dossier.decisionsAndTradeoffs[language].map(
                             (decision, dIdx) => (
-                              <div
+                              <li
                                 key={dIdx}
-                                className="p-3.5 bg-[#0B0B0A] border border-[#F4F1EA]/10 text-xs sm:text-sm text-[#F4F1EA]/90 leading-relaxed"
+                                className="font-body text-[14px] leading-[22px] text-[#1B1C19]"
                               >
-                                {decision}
-                              </div>
+                                — {decision}
+                              </li>
                             )
                           )}
-                        </div>
+                        </ul>
                       </div>
 
-                      {/* Key Learnings */}
-                      <div className="p-5 bg-[#121210] border-l-2 border-l-[#E05A36] border border-[#F4F1EA]/10 space-y-2 md:col-span-2">
-                        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300">
-                          <Lightbulb className="w-4 h-4" />
-                          <span>
-                            {language === "en"
-                              ? "Key Product Takeaway & Retrospective"
-                              : "Aprendizaje Clave y Retrospectiva"}
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#F4F1EA] leading-relaxed italic font-serif sm:text-base">
-                          “{project.dossier.keyLearnings[language]}”
-                        </p>
-                      </div>
+                      <blockquote className="pl-4 border-l-2 border-[#95492C] font-display italic text-[19px] leading-[28px] text-[#1B1C19]">
+                        “{project.dossier.keyLearnings[language]}”
+                      </blockquote>
                     </div>
                   ) : null}
                 </div>
@@ -411,61 +296,53 @@ export function EnterpriseSection() {
           })}
         </div>
 
-        {/* Additional Enterprise Discovery & Innovation Work */}
-        <div className="pt-10 border-t border-[#F4F1EA]/10">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-semibold text-[#F4F1EA] font-mono uppercase tracking-wider">
-              {`// ${otherEnterpriseWork.title[language]}`}
-            </h3>
-          </div>
+        {/* Other Enterprise Projects (Hairline 3-Column Editorial List) */}
+        <div className="mt-24 pt-12 border-t border-[#C3C8C1]">
+          <p className="font-mono text-[12px] uppercase tracking-[1px] text-[#273B2C] mb-8">
+            {otherEnterpriseWork.title[language]}
+          </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
             {otherEnterpriseWork.items.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-6 bg-[#121210] border border-[#F4F1EA]/10 hover:border-[#E05A36]/40 transition-colors flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#E05A36]">
-                      {item.tag[language]}
-                    </span>
-                    <span className="font-mono text-xs text-[#6E6A63]">
-                      0{idx + 1}
-                    </span>
-                  </div>
-                  <h4 className="text-base font-semibold text-[#F4F1EA] mb-2">
-                    {item.title[language]}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[#A6A29A] leading-relaxed">
-                    {item[language]}
-                  </p>
-                </div>
+              <div key={idx} className="flex flex-col gap-2.5">
+                <span className="font-mono text-[11px] uppercase tracking-[0.8px] text-[#95492C]">
+                  0{idx + 1} · {item.tag[language]}
+                </span>
+                <h3 className="font-headline text-[20px] leading-[28px] font-medium text-[#1B1C19]">
+                  {item.title[language]}
+                </h3>
+                <p className="font-body text-[14px] leading-[22px] text-[#434843]">
+                  {item[language]}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Talks & Webinars Banner */}
-        <div className="p-6 sm:p-8 bg-[#121210] border border-[#F4F1EA]/15 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#E05A36] mb-2">
-              <Presentation className="w-4 h-4" />
-              <span>{talks.title[language]}</span>
-            </div>
-            <p className="text-sm text-[#A6A29A] leading-relaxed">
+        {/* Talks & Webinars Row */}
+        <div className="mt-16 pt-10 border-t border-[#C3C8C1] grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-6 flex flex-col gap-2">
+            <p className="font-mono text-[12px] uppercase tracking-[1px] text-[#273B2C]">
+              {talks.title[language]}
+            </p>
+            <p className="font-body text-[15px] leading-[25px] text-[#434843] max-w-[58ch]">
               {talks.intro[language]}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 lg:max-w-md">
+          <div className="lg:col-span-6 flex flex-col divide-y divide-[#C3C8C1]">
             {talks.topics.map((topic, idx) => (
-              <span
+              <div
                 key={idx}
-                className="px-3 py-1.5 text-xs font-mono bg-[#0B0B0A] border border-[#F4F1EA]/15 text-[#F4F1EA]"
+                className="py-2.5 first:pt-0 flex items-baseline justify-between gap-4"
               >
-                {topic[language]}
-              </span>
+                <span className="font-headline text-[18px] leading-[26px] text-[#1B1C19]">
+                  {topic[language]}
+                </span>
+                <span className="font-mono text-[11px] text-[#737872]">
+                  0{idx + 1}
+                </span>
+              </div>
             ))}
           </div>
         </div>

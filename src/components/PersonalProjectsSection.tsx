@@ -1,223 +1,239 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { personalProjects, personalProjectsHeader } from "@/data/content";
-import { Code2, ExternalLink, Terminal, Scale, Lightbulb } from "lucide-react";
-import { GithubIcon } from "@/components/Icons";
 
 export function PersonalProjectsSection() {
   const { language } = useLanguage();
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleNote = (id: string) => {
+    setExpandedIds((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
+
+  const featuredProject = personalProjects[0];
+  const otherProjects = personalProjects.slice(1);
 
   return (
     <section
       id="work"
-      className="py-20 md:py-28 relative scroll-mt-20 border-t border-[#F4F1EA]/10"
+      className="border-t border-[#C3C8C1] bg-[#FBF9F4] scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#121210] border border-[#F4F1EA]/15 text-xs font-mono text-[#E05A36] uppercase tracking-widest mb-4">
-            <Code2 className="w-3.5 h-3.5" />
-            <span>{personalProjectsHeader.tag[language]}</span>
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-20 md:py-32">
+        {/* Asymmetric Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-16 md:mb-24">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-[12px] uppercase tracking-[1.2px] text-[#273B2C]">
+              {language === "en"
+                ? "03 / Personal Projects"
+                : "03 / Proyectos Personales"}
+            </p>
           </div>
-
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#F4F1EA] mb-4">
-            {language === "en" ? (
-              <>
-                Selected Builds &{" "}
-                <span className="font-serif italic font-normal text-[#E05A36]">
-                  Personal Projects.
-                </span>
-              </>
-            ) : (
-              <>
-                Proyectos Personales &{" "}
-                <span className="font-serif italic font-normal text-[#E05A36]">
-                  Desarrollos Propios.
-                </span>
-              </>
-            )}
-          </h2>
-
-          <p className="text-sm sm:text-base text-[#A6A29A] leading-relaxed">
-            {personalProjectsHeader.description[language]}
-          </p>
+          <div className="lg:col-span-8 flex flex-col gap-4">
+            <h2 className="font-headline text-[30px] leading-[36px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19]">
+              {language === "en"
+                ? "Personal software built through Spec-Driven Development."
+                : "Software propio desarrollado mediante Spec-Driven Development."}
+            </h2>
+            <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[65ch]">
+              {personalProjectsHeader.description[language]}
+            </p>
+          </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {personalProjects.map((project, index) => {
+        {/* Lead Featured Editorial Spread — Pocket Football (Real Screenshot) */}
+        {featuredProject ? (
+          <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-20 border-b border-[#C3C8C1]">
+            {/* Left Real Gameplay Screenshot (7 cols) */}
+            <div className="lg:col-span-7 border border-[#C3C8C1] bg-[#F5F3EE] p-3">
+              {featuredProject.images && featuredProject.images.length > 0 ? (
+                <div className="overflow-hidden bg-[#1B1C19]">
+                  <Image
+                    src={featuredProject.images[0]}
+                    alt={`${featuredProject.title} gameplay prototype`}
+                    width={1200}
+                    height={750}
+                    className="w-full h-auto object-cover transition-transform duration-[320ms] ease-out hover:scale-[1.015]"
+                  />
+                </div>
+              ) : null}
+            </div>
+
+            {/* Right Editorial Narrative (5 cols) */}
+            <div className="lg:col-span-5 flex flex-col gap-4">
+              <span className="font-mono text-[12px] uppercase tracking-[0.8px] text-[#95492C]">
+                {featuredProject.code[language]}
+              </span>
+
+              <h3 className="font-headline text-[32px] leading-[38px] font-medium text-[#1B1C19] tracking-[-0.25px]">
+                {featuredProject.title}
+              </h3>
+
+              <p className="font-body text-[16px] leading-[26px] text-[#1B1C19]">
+                {featuredProject.tagline[language]}
+              </p>
+
+              <p className="font-body text-[15px] leading-[24px] text-[#434843]">
+                {featuredProject.problemHypothesis[language]}
+              </p>
+
+              <p className="font-body text-[15px] leading-[24px] text-[#434843]">
+                {featuredProject.actionAndArchitecture[language]}
+              </p>
+
+              <div className="pt-3 border-t border-[#C3C8C1] flex flex-col gap-2">
+                <p className="font-body text-[14px] leading-[22px] text-[#1B1C19]">
+                  {featuredProject.resultAndValidation[language]}
+                </p>
+                {featuredProject.statusNote ? (
+                  <p className="font-mono text-[12px] text-[#273B2C]">
+                    {featuredProject.statusNote[language]}
+                  </p>
+                ) : null}
+              </div>
+
+              {/* Expandable SDD Decision & Learning */}
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => toggleNote(featuredProject.id)}
+                  aria-expanded={Boolean(expandedIds[featuredProject.id])}
+                  className="inline-flex items-center gap-2 pb-1 font-body text-[14px] font-medium text-[#273B2C] border-b border-[#273B2C] hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms] cursor-pointer"
+                >
+                  <span>
+                    {expandedIds[featuredProject.id]
+                      ? language === "en"
+                        ? "Hide design decision & learning"
+                        : "Ocultar decisión de diseño y aprendizaje"
+                      : language === "en"
+                      ? "Design decision & key learning"
+                      : "Decisión de diseño y aprendizaje"}
+                  </span>
+                  <span className="font-mono text-[11px]">
+                    {expandedIds[featuredProject.id] ? "−" : "+"}
+                  </span>
+                </button>
+              </div>
+
+              {expandedIds[featuredProject.id] ? (
+                <div className="pt-4 border-t border-[#C3C8C1] flex flex-col gap-3">
+                  <p className="font-body text-[14px] leading-[22px] text-[#434843]">
+                    {featuredProject.tradeoffNote[language]}
+                  </p>
+                  <blockquote className="pl-4 border-l-2 border-[#95492C] font-display italic text-[18px] leading-[26px] text-[#1B1C19]">
+                    “{featuredProject.keyLearning[language]}”
+                  </blockquote>
+                </div>
+              ) : null}
+
+              <p className="pt-4 border-t border-[#C3C8C1] font-mono text-[12px] leading-[18px] text-[#434843]">
+                {featuredProject.stack.join(" · ")}
+              </p>
+            </div>
+          </article>
+        ) : null}
+
+        {/* Remaining Personal Projects — Clean 2-Column Editorial Hairline Grid */}
+        <div className="pt-16 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
+          {otherProjects.map((project) => {
             const hasLiveUrl = Boolean(
               project.liveUrl && project.liveUrl.trim().length > 0
             );
             const hasGithubUrl = Boolean(
               project.githubUrl && project.githubUrl.trim().length > 0
             );
-            const hasImages = Boolean(
-              project.images && project.images.length > 0
-            );
-            const isFeaturedFullWidth =
-              index === 0 && personalProjects.length % 2 === 1;
+            const isExpanded = Boolean(expandedIds[project.id]);
 
             return (
               <article
                 key={project.id}
-                className={`surface-dossier crosshair-box border border-[#F4F1EA]/15 flex flex-col justify-between overflow-hidden ${
-                  isFeaturedFullWidth ? "lg:col-span-2" : ""
-                }`}
+                className="border-t border-[#C3C8C1] pt-7 flex flex-col justify-between gap-6"
               >
-                <div>
-                  {/* Top Bar */}
-                  <div className="px-6 py-3.5 bg-[#0B0B0A]/90 border-b border-[#F4F1EA]/10 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#E05A36] font-bold">
-                      <Terminal className="w-3.5 h-3.5" />
-                      <span>{project.code[language]}</span>
-                    </div>
-
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-mono text-[12px] uppercase tracking-[0.8px] text-[#95492C]">
+                      {project.code[language]}
+                    </span>
                     {project.featuredMetric ? (
-                      <span className="px-2.5 py-0.5 text-[11px] font-mono bg-[#F4F1EA]/[0.05] text-[#F4F1EA] border border-[#F4F1EA]/15">
+                      <span className="font-mono text-[11px] text-[#273B2C]">
                         {project.featuredMetric[language]}
                       </span>
                     ) : null}
                   </div>
 
-                  {/* Body */}
-                  <div className="p-6 sm:p-7 space-y-5">
-                    <div>
-                      <h3 className="text-2xl sm:text-3xl font-semibold text-[#F4F1EA] tracking-tight mb-1.5">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#E05A36] font-medium leading-relaxed max-w-3xl">
-                        {project.tagline[language]}
-                      </p>
-                    </div>
+                  <h3 className="font-headline text-[26px] leading-[34px] font-medium text-[#1B1C19]">
+                    {project.title}
+                  </h3>
 
-                    <div
-                      className={
-                        isFeaturedFullWidth && hasImages
-                          ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-                          : "space-y-5"
-                      }
+                  <p className="font-body text-[15px] leading-[24px] text-[#1B1C19]">
+                    {project.tagline[language]}
+                  </p>
+
+                  <p className="font-body text-[14px] leading-[23px] text-[#434843]">
+                    {project.problemHypothesis[language]}
+                  </p>
+
+                  <p className="font-body text-[14px] leading-[23px] text-[#434843]">
+                    {project.actionAndArchitecture[language]}
+                  </p>
+
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => toggleNote(project.id)}
+                      aria-expanded={isExpanded}
+                      className="inline-flex items-center gap-2 pb-0.5 font-body text-[13px] font-medium text-[#273B2C] border-b border-[#C3C8C1] hover:border-[#95492C] hover:text-[#95492C] transition-colors duration-[240ms] cursor-pointer"
                     >
-                      {/* PAR Breakdown inside Personal Build */}
-                      <div
-                        className={`space-y-3 p-4 bg-[#0B0B0A]/80 border border-[#F4F1EA]/10 ${
-                          isFeaturedFullWidth && hasImages ? "lg:col-span-6" : ""
-                        }`}
-                      >
-                        <div>
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-[#E05A36] mb-1">
-                            {language === "en"
-                              ? "P // Problem & Hypothesis"
-                              : "P // Problema e Hipótesis"}
-                          </div>
-                          <p className="text-xs text-[#A6A29A] leading-relaxed">
-                            {project.problemHypothesis[language]}
-                          </p>
-                        </div>
-
-                        <div className="pt-2.5 border-t border-[#F4F1EA]/[0.06]">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-[#F4F1EA] mb-1">
-                            {language === "en"
-                              ? "A // Spec-Driven Action & Architecture"
-                              : "A // Acción y Arquitectura (SDD)"}
-                          </div>
-                          <p className="text-xs text-[#A6A29A] leading-relaxed">
-                            {project.actionAndArchitecture[language]}
-                          </p>
-                        </div>
-
-                        <div className="pt-2.5 border-t border-[#F4F1EA]/[0.06]">
-                          <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-1">
-                            {language === "en"
-                              ? "R // Validated Output"
-                              : "R // Resultado y Validación"}
-                          </div>
-                          <p className="text-xs text-[#F4F1EA] leading-relaxed">
-                            {project.resultAndValidation[language]}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Right / Secondary Column: Visuals + Trade-off & Key Learning */}
-                      <div
-                        className={`space-y-4 ${
-                          isFeaturedFullWidth && hasImages ? "lg:col-span-6" : ""
-                        }`}
-                      >
-                        {hasImages ? (
-                          <div className="overflow-hidden border border-[#F4F1EA]/15 bg-[#0B0B0A] p-2">
-                            <div className="space-y-3">
-                              {project.images?.map((imgSrc, imgIdx) => (
-                                <Image
-                                  key={imgIdx}
-                                  src={imgSrc}
-                                  alt={`${project.title} screenshot ${imgIdx + 1}`}
-                                  width={1200}
-                                  height={750}
-                                  className="w-full h-auto object-cover"
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        ) : null}
-
-                        {/* Trade-off & Key Learning Callouts */}
-                        <div className="space-y-2.5 text-xs">
-                          <div className="p-3 bg-[#121210] border border-[#F4F1EA]/10 flex items-start gap-2.5">
-                            <Scale className="w-3.5 h-3.5 text-[#E05A36] shrink-0 mt-0.5" />
-                            <span className="text-[#A6A29A] leading-relaxed">
-                              {project.tradeoffNote[language]}
-                            </span>
-                          </div>
-
-                          <div className="p-3 bg-[#121210] border border-[#F4F1EA]/10 flex items-start gap-2.5">
-                            <Lightbulb className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
-                            <span className="text-[#F4F1EA]/90 italic font-serif text-sm leading-snug">
-                              “{project.keyLearning[language]}”
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                      <span>
+                        {isExpanded
+                          ? language === "en"
+                            ? "Hide decision & outcome"
+                            : "Ocultar decisión y resultado"
+                          : language === "en"
+                          ? "Design decision & outcome"
+                          : "Decisión de diseño y resultado"}
+                      </span>
+                      <span className="font-mono text-[11px]">
+                        {isExpanded ? "−" : "+"}
+                      </span>
+                    </button>
                   </div>
+
+                  {isExpanded ? (
+                    <div className="pt-3 border-t border-[#C3C8C1]/70 flex flex-col gap-2.5">
+                      <p className="font-body text-[14px] leading-[22px] text-[#1B1C19]">
+                        {project.resultAndValidation[language]}
+                      </p>
+                      <p className="font-body text-[13px] leading-[21px] text-[#434843]">
+                        {project.tradeoffNote[language]}
+                      </p>
+                      <blockquote className="pl-3.5 border-l-2 border-[#95492C] font-display italic text-[17px] leading-[24px] text-[#1B1C19]">
+                        “{project.keyLearning[language]}”
+                      </blockquote>
+                    </div>
+                  ) : null}
                 </div>
 
-                {/* Footer: Tech Stack & Links */}
-                <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[#F4F1EA]/10 bg-[#0B0B0A]/50 space-y-4">
-                  <div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-[#6E6A63] mb-2">
-                      {language === "en"
-                        ? "// TECH & ARCHITECTURE STACK"
-                        : "// STACK TECNOLÓGICO"}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.stack.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2 py-0.5 text-[11px] bg-[#121210] border border-[#F4F1EA]/10 text-[#A6A29A] font-mono"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                <div className="flex flex-col gap-4 pt-4 border-t border-[#C3C8C1]/70">
+                  <p className="font-mono text-[12px] leading-[18px] text-[#434843]">
+                    {project.stack.join(" · ")}
+                  </p>
 
                   {hasLiveUrl || hasGithubUrl ? (
-                    <div className="pt-3 border-t border-[#F4F1EA]/[0.06] flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-6">
                       {hasLiveUrl ? (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#F4F1EA] text-[#0B0B0A] hover:bg-[#E05A36] font-mono font-bold text-xs uppercase transition-colors"
+                          className="font-body text-[14px] font-medium text-[#273B2C] border-b border-[#273B2C] pb-0.5 hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms]"
                         >
-                          <span>
-                            {language === "en" ? "Live Demo" : "Demo en Vivo"}
-                          </span>
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          {language === "en" ? "Live demo" : "Ver demo"}
                         </a>
                       ) : null}
 
@@ -226,33 +242,22 @@ export function PersonalProjectsSection() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2 bg-[#121210] hover:bg-[#F4F1EA] text-[#F4F1EA] hover:text-[#0B0B0A] border border-[#F4F1EA]/15 font-mono text-xs uppercase tracking-wider transition-colors"
+                          className="font-body text-[14px] font-medium text-[#273B2C] border-b border-[#273B2C] pb-0.5 hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms]"
                         >
-                          <GithubIcon className="w-3.5 h-3.5" />
-                          <span>
-                            {language === "en"
-                              ? "Inspect Repository & Specs"
-                              : "Ver Repositorio y Specs"}
-                          </span>
+                          {language === "en"
+                            ? "Inspect repository on GitHub"
+                            : "Ver repositorio en GitHub"}
                         </a>
                       ) : null}
                     </div>
                   ) : (
-                    <div className="pt-3 border-t border-[#F4F1EA]/[0.06] flex items-center justify-between text-xs font-mono text-[#A6A29A]">
-                      <span className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-[#E05A36] animate-pulse" />
-                        <span>
-                          {project.statusNote
-                            ? project.statusNote[language]
-                            : language === "en"
-                            ? "Private Spec · Active Build"
-                            : "Spec Privada · En Construcción"}
-                        </span>
-                      </span>
-                      <span className="text-[#6E6A63]">
-                        {language === "en" ? "SDD PIPELINE" : "FLUJO SDD"}
-                      </span>
-                    </div>
+                    <p className="font-mono text-[12px] text-[#737872]">
+                      {project.statusNote
+                        ? project.statusNote[language]
+                        : language === "en"
+                        ? "Private specification · In active development"
+                        : "Especificación privada · En desarrollo activo"}
+                    </p>
                   )}
                 </div>
               </article>

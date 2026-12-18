@@ -1,289 +1,221 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { heroContent, portfolioImpact2026, siteMetadata } from "@/data/content";
-import {
-  ArrowDownRight,
-  Copy,
-  Check,
-  FileText,
-  TrendingUp,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-import { GithubIcon } from "@/components/Icons";
-
-type ImpactMode = "direct" | "total" | "scale";
 
 export function Hero() {
   const { language } = useLanguage();
-  const [copied, setCopied] = useState(false);
-  const [impactMode, setImpactMode] = useState<ImpactMode>("total");
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(siteMetadata.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      window.location.href = `mailto:${siteMetadata.email}`;
-    }
-  };
-
-  const currentModeData = portfolioImpact2026.modes[impactMode];
-
-  const getHighlightColor = (tone?: string) => {
-    switch (tone) {
-      case "emerald":
-        return "text-emerald-400 border-emerald-500/30 bg-emerald-500/[0.06]";
-      case "amber":
-        return "text-amber-300 border-amber-500/30 bg-amber-500/[0.06]";
-      case "terracotta":
-        return "text-[#F26B43] border-[#E05A36]/35 bg-[#E05A36]/[0.08]";
-      default:
-        return "text-[#F4F1EA] border-[#F4F1EA]/15 bg-[#F4F1EA]/[0.04]";
-    }
-  };
 
   return (
-    <section className="relative pt-28 pb-16 md:pt-36 md:pb-24">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Top Metadata Strip (Editorial Masthead Header) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-[#F4F1EA]/12 text-xs font-mono">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#E05A36]/15 border border-[#E05A36]/40 text-[#F26B43] font-semibold">
-              <span className="w-1.5 h-1.5 bg-[#E05A36] animate-pulse" />
-              {heroContent.badge[language]}
-            </span>
-            <span className="hidden sm:inline text-[#6E6A63]">/</span>
-            <span className="hidden sm:inline text-[#A6A29A]">
-              {heroContent.status[language]}
-            </span>
-          </div>
+    <>
+      {/* Asymmetrical Split Editorial Hero */}
+      <section className="w-full border-b border-[#C3C8C1] bg-[#FBF9F4]">
+        <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
+          {/* Left Paper Column (7 cols) */}
+          <div className="lg:col-span-7 px-6 md:px-12 py-12 md:py-16 flex flex-col justify-between gap-12">
+            <div className="flex flex-col gap-6 max-w-2xl pt-2 md:pt-6">
+              <p className="font-mono text-[12px] leading-[16px] uppercase tracking-[1.2px] text-[#95492C]">
+                {heroContent.badge[language]}
+              </p>
 
-          <div className="flex items-center gap-2 text-[#A6A29A]">
-            <span>{siteMetadata.location[language]}</span>
-          </div>
-        </div>
+              <h1 className="font-display text-[36px] leading-[42px] sm:text-[52px] sm:leading-[58px] lg:text-[68px] lg:leading-[74px] tracking-[-1.2px] font-normal text-[#1B1C19]">
+                {heroContent.headlinePre[language]}{" "}
+                <span className="italic">{heroContent.headlineSerif[language]}</span>
+              </h1>
 
-        {/* Asymmetric Editorial Masthead Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-16">
-          {/* Left Column: High-Contrast Serif + Sans Statement (8 cols) */}
-          <div className="lg:col-span-8">
-            <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold tracking-tight text-[#F4F1EA] leading-[1.05] mb-6">
-              {heroContent.headlinePre[language]}{" "}
-              <span className="font-serif italic font-normal text-[#E05A36] underline decoration-[#E05A36]/30 decoration-1 underline-offset-8">
-                {heroContent.headlineSerif[language]}
-              </span>
-            </h1>
+              <p className="font-body text-[17px] md:text-[18px] leading-[29px] md:leading-[30px] text-[#434843] max-w-[60ch]">
+                {heroContent.subtitle[language]}
+              </p>
 
-            <p className="text-base sm:text-lg text-[#A6A29A] leading-relaxed max-w-2xl">
-              {heroContent.subtitle[language]}
-            </p>
-          </div>
+              {/* Quiet Editorial Actions */}
+              <div className="pt-4 flex flex-wrap items-center gap-6 md:gap-8">
+                <a
+                  href="#enterprise"
+                  className="inline-flex items-center justify-center px-6 py-3.5 bg-[#273B2C] text-white rounded-[2px] font-body text-[14px] font-medium tracking-[0.2px] hover:bg-[#3D5242] transition-colors duration-[180ms]"
+                >
+                  {heroContent.buttons.exploreWork[language]}
+                </a>
 
-          {/* Right Column: Action Controls & Quick Spec Card (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col justify-between space-y-4 lg:border-l lg:border-[#F4F1EA]/12 lg:pl-8">
-            <div className="text-[11px] font-mono uppercase tracking-widest text-[#6E6A63]">
-              {language === "en"
-                ? "// DIRECT ACCESS & DOSSIER"
-                : "// ACCESO DIRECTO Y DOSSIER"}
-            </div>
+                <a
+                  href="#work"
+                  className="inline-flex items-center py-1 text-[#1B1C19] font-body text-[14px] font-medium tracking-[0.2px] border-b border-[#C3C8C1] hover:border-[#95492C] hover:text-[#95492C] transition-colors duration-[240ms]"
+                >
+                  {language === "en" ? "Personal Projects" : "Proyectos Personales"}
+                </a>
 
-            <div className="flex flex-col gap-2.5">
-              {/* Primary CTA */}
-              <a
-                href="#enterprise"
-                className="inline-flex items-center justify-between px-5 py-3.5 bg-[#F4F1EA] hover:bg-[#E05A36] text-[#0B0B0A] font-semibold text-sm transition-colors group"
-              >
-                <span>{heroContent.buttons.exploreWork[language]}</span>
-                <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </a>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                {/* Resume PDF */}
                 <a
                   href="/cv.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#121210] hover:bg-[#F4F1EA]/[0.06] text-[#F4F1EA] border border-[#F4F1EA]/15 text-xs font-mono uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center py-1 text-[#434843] font-body text-[14px] font-medium tracking-[0.2px] border-b border-[#C3C8C1] hover:border-[#273B2C] hover:text-[#273B2C] transition-colors duration-[240ms]"
                 >
-                  <FileText className="w-3.5 h-3.5 text-[#E05A36]" />
-                  <span>{heroContent.buttons.viewResume[language]}</span>
+                  {heroContent.buttons.viewResume[language]}
                 </a>
-
-                {/* Copy Email */}
-                <button
-                  onClick={handleCopyEmail}
-                  className={`inline-flex items-center justify-center gap-2 px-4 py-3 border text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
-                    copied
-                      ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"
-                      : "bg-[#121210] hover:bg-[#F4F1EA]/[0.06] border-[#F4F1EA]/15 text-[#F4F1EA]"
-                  }`}
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>{heroContent.buttons.emailCopied[language]}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5 text-[#A6A29A]" />
-                      <span>{heroContent.buttons.copyEmail[language]}</span>
-                    </>
-                  )}
-                </button>
               </div>
+            </div>
 
-              {/* GitHub */}
-              <a
-                href={siteMetadata.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#121210]/60 hover:bg-[#121210] text-[#A6A29A] hover:text-[#F4F1EA] border border-[#F4F1EA]/10 text-xs font-mono transition-colors"
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                <span>{heroContent.buttons.githubProfile[language]}</span>
-              </a>
+            {/* Quiet Location & Availability Hairline Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#C3C8C1] font-mono text-[12px] tracking-[0.6px] text-[#434843]">
+              <span>{siteMetadata.location[language]}</span>
+              <span className="text-[#273B2C]">{heroContent.status[language]}</span>
+            </div>
+          </div>
+
+          {/* Right Archival Portrait Mount (5 cols) */}
+          <div className="lg:col-span-5 bg-[#F5F3EE] border-t lg:border-t-0 lg:border-l border-[#C3C8C1] px-6 sm:px-10 py-10 md:py-14 flex flex-col justify-between gap-6">
+            <div className="flex-1 flex items-center justify-center">
+              <div className="w-full max-w-[380px] border border-[#C3C8C1] bg-[#FBF9F4] p-3">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EAE8E3]">
+                  <Image
+                    src="/images/ivan-portrait.jpg"
+                    alt="Iván Castillero — Product Manager"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 380px"
+                    className="object-cover object-top transition-transform duration-[320ms] ease-out hover:scale-[1.015]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 pt-3 border-t border-[#C3C8C1]/70 font-mono text-[12px] tracking-[0.6px] text-[#434843]">
+              <span>
+                {language === "en"
+                  ? "Iván Castillero · Product & Systems"
+                  : "Iván Castillero · Producto y Sistemas"}
+              </span>
+              <span className="text-[#95492C]">00</span>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* =====================================================================
-            01 // INTERACTIVE 2026 EXECUTIVE IMPACT LEDGER
-            ===================================================================== */}
-        <div
-          id="impact"
-          className="scroll-mt-24 surface-dossier crosshair-box border border-[#F4F1EA]/15"
-        >
-          {/* Ledger Top Header Bar */}
-          <div className="p-6 sm:p-8 border-b border-[#F4F1EA]/10 bg-hatch-pattern flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-[#E05A36] uppercase tracking-widest mb-2">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>{portfolioImpact2026.sectionIndex}</span>
-                <span>·</span>
-                <span>{portfolioImpact2026.tag[language]}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-semibold text-[#F4F1EA] tracking-tight">
-                {portfolioImpact2026.title[language]}
-              </h2>
-              <p className="text-xs sm:text-sm text-[#A6A29A] mt-1 max-w-2xl">
-                {portfolioImpact2026.subtitle[language]}
-              </p>
-            </div>
+      {/* =====================================================================
+          01 / STAGGERED MEASURABLE PORTFOLIO IMPACT (Achieved vs Projected)
+          ===================================================================== */}
+      <section
+        id="impact"
+        className="scroll-mt-20 max-w-[1320px] mx-auto px-6 md:px-12 py-20 md:py-32"
+      >
+        {/* Asymmetric Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-14 md:mb-20">
+          <div className="lg:col-span-4">
+            <h2 className="font-mono text-[12px] leading-[16px] uppercase tracking-[1.2px] text-[#273B2C]">
+              {language === "en"
+                ? "01 / Measurable Portfolio Impact"
+                : "01 / Resumen de Impacto Medible"}
+            </h2>
+          </div>
+          <div className="lg:col-span-8 flex flex-col gap-3">
+            <p className="font-headline text-[28px] leading-[35px] md:text-[40px] md:leading-[48px] tracking-[-0.5px] font-normal text-[#1B1C19]">
+              {language === "en"
+                ? "Verified financial, operational, and commercial outcomes—clearly separated from projected scale potential."
+                : "Resultados financieros, operativos y comerciales logrados—separados claramente del potencial proyectado a escala."}
+            </p>
+            <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[65ch]">
+              {portfolioImpact2026.subtitle[language]}
+            </p>
+          </div>
+        </div>
 
-            {/* Interactive Mode Switcher (Direct vs Consolidated vs Max Scale) */}
-            <div
-              role="tablist"
-              aria-label={
-                language === "en"
-                  ? "Select portfolio impact view"
-                  : "Seleccionar vista de impacto del portafolio"
-              }
-              className="flex flex-wrap sm:flex-nowrap bg-[#0B0B0A] border border-[#F4F1EA]/15 p-1 gap-1 shrink-0"
-            >
-              {(["direct", "total", "scale"] as ImpactMode[]).map((modeKey) => {
-                const isActive = impactMode === modeKey;
-                const modeObj = portfolioImpact2026.modes[modeKey];
-                return (
-                  <button
-                    key={modeKey}
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setImpactMode(modeKey)}
-                    className={`px-3.5 py-2 text-xs font-mono transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-[#E05A36] text-[#0B0B0A] font-bold"
-                        : "text-[#A6A29A] hover:text-[#F4F1EA] hover:bg-[#F4F1EA]/[0.04]"
-                    }`}
-                  >
-                    {modeObj.label[language]}
-                  </button>
-                );
-              })}
-            </div>
+        {/* 4 Staggered Editorial Metrics (Achieved in Charcoal/Moss vs Projected in Terracotta) */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-8 mb-16 md:mb-24">
+          {/* Metric 1: Achieved Consolidated Savings */}
+          <div className="md:col-span-5 md:col-start-2 border-t border-[#C3C8C1] pt-6 flex flex-col gap-2.5">
+            <span className="font-mono text-[12px] uppercase tracking-[1px] text-[#273B2C]">
+              {language === "en"
+                ? "Achieved · Consolidated Savings"
+                : "Logrado · Ahorro Operativo Consolidado"}
+            </span>
+            <span className="font-display text-[36px] leading-[42px] md:text-[52px] md:leading-[58px] tracking-[-1px] text-[#1B1C19] tabular-nums">
+              {language === "en" ? "~US$75K–$80K/yr" : "~US$75K–$80K/año"}
+            </span>
+            <p className="font-body text-[15px] leading-[25px] text-[#434843]">
+              {language === "en"
+                ? "~US$6K–$7K/month combined (~US$4K–$5K/month across initiatives led end-to-end plus ~US$2K–$2.5K/month in observability operations)."
+                : "~US$6K–$7K/mes combinados (~US$4K–$5K/mes en iniciativas lideradas de principio a fin más ~US$2K–$2.5K/mes en operaciones de observabilidad)."}
+            </p>
           </div>
 
-          {/* Active Mode Context Banner */}
-          <div className="px-6 sm:px-8 py-3 bg-[#0B0B0A]/80 border-b border-[#F4F1EA]/10 flex items-center justify-between gap-4 text-xs font-mono">
-            <span className="text-[#F4F1EA] flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5 text-[#E05A36] shrink-0" />
-              <span>{currentModeData.description[language]}</span>
+          {/* Metric 2: Achieved Operational Capacity (Staggered down on desktop) */}
+          <div className="md:col-span-5 md:col-start-8 md:mt-12 border-t border-[#C3C8C1] pt-6 flex flex-col gap-2.5">
+            <span className="font-mono text-[12px] uppercase tracking-[1px] text-[#273B2C]">
+              {language === "en"
+                ? "Achieved · Operational Capacity"
+                : "Logrado · Capacidad Operativa"}
             </span>
-            <span className="hidden md:inline text-[#6E6A63] shrink-0">
-              {language === "en" ? "PORTFOLIO METRICS" : "MÉTRICAS DE PORTAFOLIO"}
+            <span className="font-display text-[36px] leading-[42px] md:text-[52px] md:leading-[58px] tracking-[-1px] text-[#273B2C] tabular-nums">
+              {language === "en" ? "1,200+ hrs/mo" : "1.200+ hrs/mes"}
             </span>
+            <p className="font-body text-[15px] leading-[25px] text-[#434843]">
+              {language === "en"
+                ? "Engineering and agent capacity freed for high-value work (~80% fewer manual reporting hours, ~80 hrs/month in back office, and ~30% fewer observability agent hours)."
+                : "Capacidad de ingeniería y operación liberada para tareas de mayor valor (~80% menos horas manuales de reportes, ~80 hrs/mes en back-office y ~30% menos horas en observabilidad)."}
+            </p>
           </div>
 
-          {/* 3-Column Quantitative Ledger Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#F4F1EA]/10">
-            {currentModeData.metrics.map((metric, idx) => (
-              <div
-                key={idx}
-                className="p-6 sm:p-8 flex flex-col justify-between bg-[#121210]/60 hover:bg-[#171714] transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#A6A29A]">
-                      {metric.label[language]}
-                    </span>
-                    {metric.unit ? (
-                      <span
-                        className={`text-[11px] font-mono px-2 py-0.5 border ${getHighlightColor(
-                          metric.highlight
-                        )}`}
-                      >
-                        {metric.unit[language]}
-                      </span>
-                    ) : null}
-                  </div>
+          {/* Metric 3: Achieved Account Retention */}
+          <div className="md:col-span-5 md:col-start-2 border-t border-[#C3C8C1] pt-6 flex flex-col gap-2.5">
+            <span className="font-mono text-[12px] uppercase tracking-[1px] text-[#273B2C]">
+              {language === "en"
+                ? "Achieved · Account Retention"
+                : "Logrado · Retención de Cuenta"}
+            </span>
+            <span className="font-display text-[36px] leading-[42px] md:text-[52px] md:leading-[58px] tracking-[-1px] text-[#1B1C19] tabular-nums">
+              ~US$9M+
+            </span>
+            <p className="font-body text-[15px] leading-[25px] text-[#434843]">
+              {language === "en"
+                ? "Strategic public-sector contract reinforced in Central America through executive prioritization workshops, alongside new B2B pipeline and service expansion across LATAM and Europe."
+                : "Contrato estratégico del sector público reforzado en Centroamérica mediante talleres ejecutivos de priorización, junto con nuevas oportunidades comerciales y expansión de servicios en Latinoamérica y Europa."}
+            </p>
+          </div>
 
-                  <div className="font-mono text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-[#F4F1EA] mb-3">
-                    {metric.value}
-                  </div>
+          {/* Metric 4: Projected Potential (Distinguished in Terracotta) */}
+          <div className="md:col-span-5 md:col-start-8 md:mt-12 border-t border-[#95492C] pt-6 flex flex-col gap-2.5">
+            <span className="font-mono text-[12px] uppercase tracking-[1px] text-[#95492C]">
+              {language === "en"
+                ? "Projected Potential · At Full Scale"
+                : "Potencial Proyectado · A Escala"}
+            </span>
+            <span className="font-display text-[36px] leading-[42px] md:text-[52px] md:leading-[58px] tracking-[-1px] text-[#95492C] tabular-nums">
+              {language === "en" ? "Up to ~US$200K+/yr" : "Hasta ~US$200K+/año"}
+            </span>
+            <p className="font-body text-[15px] leading-[25px] text-[#434843]">
+              {language === "en"
+                ? "Up to ~US$18K/month annualized savings as Service Report Automation scales from ~50 active contracts to ~200+ contracts alongside active support and observability automations."
+                : "Hasta ~US$18K/mes al escalar la automatización de informes de ~50 contratos iniciales a ~200+ contratos, sumado a las automatizaciones de soporte y observabilidad."}
+            </p>
+          </div>
+        </div>
+
+        {/* Quiet Regional & Commercial Footprint Row */}
+        <div className="border-t border-[#C3C8C1] pt-10">
+          <p className="font-mono text-[12px] uppercase tracking-[1px] text-[#434843] mb-8">
+            {portfolioImpact2026.keyAccountsSummary.title[language]}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+            {portfolioImpact2026.keyAccountsSummary.items.map((account, idx) => (
+              <div key={idx} className="flex flex-col gap-2">
+                <div className="flex items-baseline justify-between gap-3 border-b border-[#C3C8C1]/70 pb-2">
+                  <span className="font-headline text-[19px] leading-[26px] font-medium text-[#1B1C19]">
+                    {account.client[language]}
+                  </span>
+                  <span className="font-mono text-[12px] text-[#273B2C] shrink-0">
+                    {account.metric[language]}
+                  </span>
                 </div>
-
-                <p className="text-xs text-[#A6A29A] leading-relaxed border-t border-[#F4F1EA]/[0.06] pt-3">
-                  {metric.detail[language]}
+                <p className="font-body text-[14px] leading-[22px] text-[#434843]">
+                  {account.description[language]}
                 </p>
               </div>
             ))}
           </div>
-
-          {/* Bottom Key Accounts & Commercial Pipeline Strip */}
-          <div className="p-6 sm:p-8 border-t border-[#F4F1EA]/12 bg-[#0B0B0A]/90">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#A6A29A] mb-4">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
-              <span>{portfolioImpact2026.keyAccountsSummary.title[language]}</span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {portfolioImpact2026.keyAccountsSummary.items.map((account, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 bg-[#121210] border border-[#F4F1EA]/10 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-semibold text-[#F4F1EA]">
-                        {account.client[language]}
-                      </span>
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 bg-amber-500/10 text-amber-300 border border-amber-500/30 shrink-0">
-                        {account.metric[language]}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#A6A29A] leading-relaxed">
-                      {account.description[language]}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

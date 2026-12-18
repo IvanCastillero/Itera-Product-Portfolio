@@ -3,8 +3,6 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { siteMetadata } from "@/data/content";
-import { Mail, Copy, Check, MapPin, ArrowUpRight, FileText } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 
 export function Footer() {
   const { language } = useLanguage();
@@ -21,113 +19,95 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#F4F1EA]/15 bg-[#080807] py-16 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#F4F1EA]/10 items-end">
-          {/* Left CTA & Identity */}
-          <div className="lg:col-span-7 space-y-4">
-            <div className="text-xs font-mono uppercase tracking-widest text-[#E05A36]">
+    <footer
+      id="contact"
+      className="border-t border-[#C3C8C1] bg-[#F0EEE9] scroll-mt-20"
+    >
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+          {/* Left Column: Contact Heading & Email */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            <p className="font-mono text-[12px] uppercase tracking-[1.2px] text-[#273B2C]">
+              {language === "en" ? "Contact" : "Contacto"}
+            </p>
+
+            <h2 className="font-display text-[32px] leading-[38px] md:text-[52px] md:leading-[58px] tracking-[-1px] font-normal text-[#1B1C19]">
               {language === "en"
-                ? `// ${siteMetadata.edition.en}`
-                : `// ${siteMetadata.edition.es}`}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-semibold text-[#F4F1EA] tracking-tight">
-              {language === "en" ? (
-                <>
-                  Ready to solve complex operational problems{" "}
-                  <span className="font-serif italic font-normal text-[#E05A36]">
-                    together?
-                  </span>
-                </>
-              ) : (
-                <>
-                  ¿Listo para convertir problemas complejos en{" "}
-                  <span className="font-serif italic font-normal text-[#E05A36]">
-                    impacto medible?
-                  </span>
-                </>
-              )}
+                ? "Ready to turn complex problems into measurable impact?"
+                : "¿Listo para convertir problemas complejos en impacto medible?"}
             </h2>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#A6A29A]">
-              <MapPin className="w-3.5 h-3.5 text-[#E05A36]" />
-              <span>{siteMetadata.location[language]}</span>
+
+            <div className="flex flex-wrap items-baseline gap-6 pt-2">
+              <a
+                href={`mailto:${siteMetadata.email}`}
+                className="font-headline text-[22px] md:text-[28px] leading-[34px] text-[#273B2C] border-b border-[#273B2C] pb-1 hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms] break-all sm:break-normal"
+              >
+                {siteMetadata.email}
+              </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="font-mono text-[12px] tracking-[0.8px] uppercase text-[#434843] border-b border-[#C3C8C1] pb-0.5 hover:text-[#273B2C] hover:border-[#273B2C] transition-colors duration-[180ms] cursor-pointer"
+              >
+                {copied
+                  ? language === "en"
+                    ? "Copied"
+                    : "Copiado"
+                  : language === "en"
+                  ? "Copy email"
+                  : "Copiar correo"}
+              </button>
             </div>
           </div>
 
-          {/* Right Contact Controls */}
-          <div className="lg:col-span-5 flex flex-wrap lg:justify-end items-center gap-2.5">
-            <button
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#F4F1EA] hover:bg-[#E05A36] text-[#0B0B0A] text-xs font-mono font-bold uppercase transition-colors cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span>{language === "en" ? "Copied!" : "¡Copiado!"}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{siteMetadata.email}</span>
-                </>
-              )}
-            </button>
+          {/* Right Column: Quiet Link List & Colophon */}
+          <div className="lg:col-span-4 lg:col-start-9 flex flex-col gap-6">
+            <ul className="flex flex-col gap-2.5 font-body text-[14px] font-medium tracking-[0.2px] text-[#434843]">
+              <li>
+                <a
+                  href={siteMetadata.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#273B2C] transition-colors duration-[180ms]"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteMetadata.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#273B2C] transition-colors duration-[180ms]"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/cv.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#273B2C] transition-colors duration-[180ms]"
+                >
+                  {language === "en" ? "Resume / CV (PDF)" : "Ver CV (PDF)"}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#top"
+                  className="hover:text-[#273B2C] transition-colors duration-[180ms]"
+                >
+                  {language === "en" ? "Back to top" : "Volver arriba"}
+                </a>
+              </li>
+            </ul>
 
-            <a
-              href={`mailto:${siteMetadata.email}`}
-              className="p-2.5 bg-[#121210] hover:bg-[#F4F1EA]/[0.08] border border-[#F4F1EA]/15 text-[#F4F1EA] transition-colors"
-              title="Send email"
-              aria-label="Email"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
-
-            <a
-              href="/cv.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#121210] hover:bg-[#F4F1EA]/[0.08] border border-[#F4F1EA]/15 text-xs font-mono text-[#F4F1EA] transition-colors"
-            >
-              <FileText className="w-3.5 h-3.5 text-[#E05A36]" />
-              <span>CV.PDF</span>
-            </a>
-
-            <a
-              href={siteMetadata.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#121210] hover:bg-[#F4F1EA]/[0.08] border border-[#F4F1EA]/15 text-xs font-mono text-[#F4F1EA] transition-colors"
-            >
-              <GithubIcon className="w-3.5 h-3.5" />
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3 h-3 text-[#A6A29A]" />
-            </a>
-
-            <a
-              href={siteMetadata.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#121210] hover:bg-[#F4F1EA]/[0.08] border border-[#F4F1EA]/15 text-xs font-mono text-[#F4F1EA] transition-colors"
-            >
-              <LinkedinIcon className="w-3.5 h-3.5 text-[#E05A36]" />
-              <span>LinkedIn</span>
-              <ArrowUpRight className="w-3 h-3 text-[#A6A29A]" />
-            </a>
-          </div>
-        </div>
-
-        {/* Bottom Colophon */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6E6A63] font-mono">
-          <div>
-            © {new Date().getFullYear()} {siteMetadata.name}.{" "}
-            {language === "en"
-              ? "All rights reserved."
-              : "Todos los derechos reservados."}
-          </div>
-          <div>
-            {language === "en"
-              ? "Editorial Dossier System · Structured around PAR (Problem → Action → Result)"
-              : "Sistema Editorial de Portafolio · Estructurado bajo PAR (Problema → Acción → Resultado)"}
+            <p className="font-mono text-[12px] leading-[18px] text-[#434843] pt-5 border-t border-[#C3C8C1]">
+              {siteMetadata.location[language]} · © {new Date().getFullYear()}{" "}
+              {siteMetadata.name}
+            </p>
           </div>
         </div>
       </div>

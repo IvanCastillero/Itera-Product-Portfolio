@@ -53,8 +53,8 @@ export const navigationLinks = [
 
 export const heroContent = {
   badge: {
-    en: "Product & Systems",
-    es: "Producto & Sistemas",
+    en: "Product Manager · Psychology, Data Science & AI",
+    es: "Product Manager · Psicología, Ciencia de Datos e IA",
   },
   status: {
     en: "Open to new product roles",
@@ -1284,3 +1284,58 @@ export const productPillars: ProductPillar[] = [
     },
   },
 ];
+
+export const credentialsContent = {
+  educationLabel: {
+    en: "Education",
+    es: "Formación Académica",
+  },
+  education: [
+    {
+      degree: {
+        en: "Postgraduate, Data Science & Data Systems Management",
+        es: "Posgrado en Ciencia de Datos y Gestión de Sistemas de Datos",
+      },
+      institution: "The University of Texas at Austin",
+      period: "2023",
+    },
+    {
+      degree: {
+        en: "B.A. in Psychology",
+        es: "Licenciatura en Psicología",
+      },
+      institution: "Universidad Católica Santa María La Antigua (USMA)",
+      period: "2019 – 2023",
+    },
+  ],
+  certificationsLabel: {
+    en: "Selected Certifications",
+    es: "Certificaciones Destacadas",
+  },
+  certifications: [
+    {
+      en: "People Analytics Manager Specialization (In Progress) — IMB",
+      es: "Especialización en People Analytics Manager (En curso) — IMB",
+    },
+    {
+      en: "AI Capabilities & Effective Human-Agent Teams — Claude Academy (Anthropic)",
+      es: "Capacidades de IA y Equipos Humano-Agente — Claude Academy (Anthropic)",
+    },
+    {
+      en: "Innovation & Transformation: Working Backwards — AWS",
+      es: "Innovación y Transformación: Working Backwards — AWS",
+    },
+    {
+      en: "Data Science & Machine Learning — MIT IDSS",
+      es: "Ciencia de Datos y Machine Learning — MIT IDSS",
+    },
+    {
+      en: "Design Thinking — Stanford University",
+      es: "Design Thinking — Universidad de Stanford",
+    },
+    {
+      en: "Mathematics for ML & Data Science — DeepLearning.AI · Google Data Analytics",
+      es: "Matemáticas para ML y Ciencia de Datos — DeepLearning.AI · Google Data Analytics",
+    },
+  ],
+};
