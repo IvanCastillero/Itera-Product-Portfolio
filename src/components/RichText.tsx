@@ -10,8 +10,8 @@ interface RichTextProps {
 /**
  * Lightweight editorial emphasis renderer for content strings.
  * Supports:
- *   **text** -> medium-weight dark ink emphasis
- *   __text__ -> restrained terracotta editorial underline
+ *   **text** -> charcoal semibold emphasis
+ *   __text__ -> terracotta accent color + semibold emphasis
  */
 export function RichText({ text, className }: RichTextProps) {
   const tokens = text.split(/(\*\*[^*]+\*\*|__[^_]+__)/g);
@@ -21,19 +21,16 @@ export function RichText({ text, className }: RichTextProps) {
       {tokens.map((token, idx) => {
         if (token.startsWith("**") && token.endsWith("**")) {
           return (
-            <strong key={idx} className="font-medium text-[#1B1C19]">
+            <strong key={idx} className="font-semibold text-[#1B1C19]">
               {token.slice(2, -2)}
             </strong>
           );
         }
         if (token.startsWith("__") && token.endsWith("__")) {
           return (
-            <span
-              key={idx}
-              className="text-[#1B1C19] underline decoration-[#95492C]/60 decoration-[1.5px] underline-offset-[3px]"
-            >
+            <strong key={idx} className="font-semibold text-[#95492C]">
               {token.slice(2, -2)}
-            </span>
+            </strong>
           );
         }
         return <React.Fragment key={idx}>{token}</React.Fragment>;
