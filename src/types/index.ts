@@ -132,6 +132,7 @@ export interface PersonalProject {
   liveUrl?: string;
   githubUrl?: string;
   featuredMetric?: LocalizedString;
+  statusNote?: LocalizedString;
   images?: string[];
 }
 

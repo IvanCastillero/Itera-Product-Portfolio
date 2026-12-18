@@ -242,7 +242,9 @@ export function PersonalProjectsSection() {
                       <span className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 bg-[#E05A36] animate-pulse" />
                         <span>
-                          {language === "en"
+                          {project.statusNote
+                            ? project.statusNote[language]
+                            : language === "en"
                             ? "Private Spec · Active Build"
                             : "Spec Privada · En Construcción"}
                         </span>

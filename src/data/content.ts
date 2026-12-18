@@ -956,33 +956,33 @@ export const personalProjects: PersonalProject[] = [
   {
     id: "pocket-football",
     code: {
-      en: "BUILD 01 // RETRO ARCADE GAME",
-      es: "DESARROLLO 01 // VIDEOJUEGO ARCADE",
+      en: "BUILD 01 // PERSONAL GAME PROJECT",
+      es: "DESARROLLO 01 // VIDEOJUEGO PERSONAL",
     },
     title: "Pocket Football",
     tagline: {
-      en: "A retro 5v5 arcade American football game built to practice AI-assisted development with Spec-Driven Development (SDD) and fulfill a lifelong dream of creating video games.",
-      es: "Un videojuego arcade retro de fútbol americano 5v5 construido para practicar desarrollo con IA aplicando Spec-Driven Development (SDD) y cumplir el sueño de crear videojuegos.",
+      en: "A personal-use retro 5v5 arcade American football game built to practice AI-assisted development with Spec-Driven Development (SDD) and fulfill a lifelong dream of creating video games.",
+      es: "Un videojuego arcade retro de fútbol americano 5v5 de uso personal, creado para practicar desarrollo con IA aplicando Spec-Driven Development (SDD) y cumplir mi sueño de crear videojuegos.",
     },
     problemHypothesis: {
-      en: "The challenge was twofold: put AI-assisted software development to the test on a real-time interactive system using disciplined Spec-Driven Development (SDD) instead of ad-hoc prompting, while fulfilling my personal dream of designing and shipping a video game.",
-      es: "El reto era doble: poner a prueba el desarrollo asistido por IA en un sistema interactivo en tiempo real aplicando Spec-Driven Development (SDD) con rigor—en lugar de improvisar con prompts—y al mismo tiempo cumplir mi sueño de diseñar y construir un videojuego.",
+      en: "Built strictly for personal use and learning, with a twofold challenge: put AI-assisted software development to the test on a real-time interactive system using disciplined Spec-Driven Development (SDD) instead of ad-hoc prompting, while fulfilling my personal dream of designing and building a video game.",
+      es: "Un proyecto creado exclusivamente para uso personal y aprendizaje, con un reto doble: poner a prueba el desarrollo asistido por IA en un sistema interactivo en tiempo real aplicando Spec-Driven Development (SDD) con rigor—en lugar de improvisar con prompts—y cumplir mi sueño personal de crear un videojuego.",
     },
     actionAndArchitecture: {
-      en: "Authored versioned game specifications (v0.4 → v0.8 → Godot 4.7 v2.0) covering deterministic 60 Hz simulation, swept continuous collisions, AI playbooks, 1P vs CPU / 2P local controls with Gamepad API, pixel-art sprites, and procedural chiptune audio. Validated core gameplay first in a zero-dependency HTML5 Canvas prototype before migrating to Godot 4.7.",
-      es: "Redacté especificaciones versionadas (v0.4 → v0.8 → Godot 4.7 v2.0) definiendo simulación determinista a 60 Hz, colisiones continuas, libro de jugadas de IA, modos 1P vs CPU y 2P local con mandos, sprites pixel-art y audio chiptune procedural. Validé primero la jugabilidad en un prototipo HTML5 Canvas sin dependencias antes de evolucionarlo a Godot 4.7.",
+      en: "Authored versioned game specifications (v0.4 → v0.8 → Godot 4.7) covering deterministic 60 Hz simulation, swept continuous collisions, AI playbooks, 1P vs CPU / 2P local controls with Gamepad API, pixel-art sprites, and procedural chiptune audio. Validated core gameplay first in a zero-dependency HTML5 Canvas prototype before evolving it into Godot 4.7.",
+      es: "Redacté especificaciones versionadas (v0.4 → v0.8 → Godot 4.7) definiendo simulación determinista a 60 Hz, colisiones continuas, libro de jugadas de IA, modos 1P vs CPU y 2P local con mandos, sprites pixel-art y audio chiptune procedural. Validé primero la jugabilidad en un prototipo HTML5 Canvas sin dependencias antes de evolucionarlo a Godot 4.7.",
     },
     resultAndValidation: {
-      en: "Shipped a playable arcade game backed by formal acceptance test suites (T01–T45 in the web prototype and G01–G18 in Godot headless), live physics tuning lab, and full pixel-art visual polish—proving how structured PM specs guide AI agents through complex real-time systems.",
-      es: "Videojuego jugable respaldado por suites automatizadas de criterios de aceptación (T01–T45 en prototipo web y G01–G18 en Godot), laboratorio de parámetros en vivo y estética pixel-art completa, demostrando cómo especificaciones rigurosas de PM permiten dirigir agentes de IA en sistemas complejos.",
+      en: "Built a fully playable personal arcade game backed by formal acceptance test suites (T01–T45 in the web prototype and G01–G18 in Godot headless) and a live physics tuning lab—proving how structured PM specs guide AI agents through complex real-time systems.",
+      es: "Videojuego arcade completamente jugable para uso personal, respaldado por suites automatizadas de criterios de aceptación (T01–T45 en prototipo web y G01–G18 en Godot) y un laboratorio de parámetros en vivo, demostrando cómo especificaciones rigurosas de PM permiten dirigir agentes de IA en sistemas complejos.",
     },
     tradeoffNote: {
       en: "Key Decision: Validated rules, physics, and feel in a zero-dependency HTML5 Canvas prototype first before investing in a native Godot 4.7 build.",
       es: "Decisión de diseño: Validé primero las reglas, la física y la diversión en un prototipo ligero de HTML5 Canvas antes de dar el salto al motor nativo Godot 4.7.",
     },
     keyLearning: {
-      en: "Game development is one of the best stress tests for Spec-Driven Development: clear state machines, deterministic loops, and verifiable acceptance criteria turn an ambitious dream into playable software.",
-      es: "Crear un videojuego es una de las mejores pruebas de fuego para Spec-Driven Development: máquinas de estados claras, simulación determinista y criterios verificables convierten una idea ambiciosa en software jugable.",
+      en: "Game development is one of the best stress tests for Spec-Driven Development: clear state machines, deterministic loops, and verifiable acceptance criteria turn an ambitious personal dream into playable software.",
+      es: "Crear un videojuego es una de las mejores pruebas de fuego para Spec-Driven Development: máquinas de estados claras, simulación determinista y criterios verificables convierten un sueño personal en software jugable.",
     },
     stack: [
       "Spec-Driven Development",
@@ -991,14 +991,17 @@ export const personalProjects: PersonalProject[] = [
       "JavaScript (60 Hz Engine)",
       "Gamepad API",
       "Procedural Chiptune Audio",
-      "Pixel-Art Sprites",
       "Automated Tests",
     ],
     liveUrl: "",
     githubUrl: "",
     featuredMetric: {
-      en: "SDD + AI Game Dev · HTML5 → Godot 4.7",
-      es: "Videojuego con IA + SDD · HTML5 → Godot 4.7",
+      en: "Personal Use · SDD + AI Game Dev",
+      es: "Uso Personal · IA + SDD",
+    },
+    statusNote: {
+      en: "Personal Use Only · Non-Commercial Build",
+      es: "Solo Uso Personal · Proyecto No Comercial",
     },
     images: ["/images/pocket-football.png"],
   },
