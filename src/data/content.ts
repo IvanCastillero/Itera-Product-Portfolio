@@ -1003,7 +1003,7 @@ export const personalProjects: PersonalProject[] = [
       en: "Personal Use Only · Non-Commercial Build",
       es: "Solo Uso Personal · Proyecto No Comercial",
     },
-    images: ["/images/pocket-football.png"],
+    images: [],
   },
   {
     id: "donny",

@@ -21,16 +21,35 @@ export function Navbar() {
 
   return (
     <header className="w-full sticky top-0 z-40 border-b border-[#C3C8C1] bg-[#FBF9F4]">
-      <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-5 flex items-center justify-between gap-4">
-        {/* Editorial Brand Name (Crimson Pro) */}
+      <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-4 flex items-center justify-between gap-4">
+        {/* Refined Editorial Monogram Seal + Name Lockup */}
         <a
           href="#top"
-          className="font-headline text-[22px] leading-[30px] font-medium text-[#1B1C19] tracking-tight hover:text-[#273B2C] transition-colors duration-[180ms]"
+          className="group flex items-center gap-3.5 text-[#1B1C19] transition-colors duration-[180ms]"
         >
-          {siteMetadata.name}
+          {/* Editorial Double-Hairline Seal Emblem */}
+          <span
+            className="relative flex items-center justify-center w-9 h-9 border border-[#273B2C] bg-[#F5F3EE] p-[2px] group-hover:border-[#95492C] transition-colors duration-[180ms]"
+            aria-hidden="true"
+          >
+            <span className="flex items-center justify-center w-full h-full border border-[#C3C8C1] group-hover:border-[#95492C]/40 transition-colors duration-[180ms]">
+              <span className="font-display italic text-[16px] leading-none text-[#273B2C] group-hover:text-[#95492C] tracking-tight transition-colors duration-[180ms]">
+                IC
+              </span>
+            </span>
+          </span>
+
+          <div className="flex flex-col">
+            <span className="font-headline text-[20px] leading-[22px] font-medium text-[#1B1C19] tracking-[-0.2px] group-hover:text-[#273B2C] transition-colors duration-[180ms]">
+              {siteMetadata.name}
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[1.4px] text-[#95492C] mt-0.5">
+              {siteMetadata.role}
+            </span>
+          </div>
         </a>
 
-        {/* Desktop Navigation + Bilingual EN/ES Toggle */}
+        {/* Desktop Navigation + Bilingual ES/EN Toggle */}
         <div className="hidden md:flex items-center gap-8">
           <nav
             aria-label={language === "en" ? "Primary navigation" : "Navegación principal"}
