@@ -119,7 +119,7 @@ export interface PersonalProjectsHeaderData {
 
 export interface PersonalProject {
   id: string;
-  code: string;
+  code: LocalizedString;
   title: string;
   tagline: LocalizedString;
   /** PAR & PM Thinking structure */

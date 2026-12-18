@@ -48,7 +48,7 @@ export function PersonalProjectsSection() {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {personalProjects.map((project) => {
+          {personalProjects.map((project, index) => {
             const hasLiveUrl = Boolean(
               project.liveUrl && project.liveUrl.trim().length > 0
             );
@@ -58,22 +58,22 @@ export function PersonalProjectsSection() {
             const hasImages = Boolean(
               project.images && project.images.length > 0
             );
+            const isFeaturedFullWidth =
+              index === 0 && personalProjects.length % 2 === 1;
 
             return (
               <article
                 key={project.id}
-                className="surface-dossier crosshair-box border border-[#F4F1EA]/15 flex flex-col justify-between overflow-hidden"
+                className={`surface-dossier crosshair-box border border-[#F4F1EA]/15 flex flex-col justify-between overflow-hidden ${
+                  isFeaturedFullWidth ? "lg:col-span-2" : ""
+                }`}
               >
                 <div>
                   {/* Top Bar */}
                   <div className="px-6 py-3.5 bg-[#0B0B0A]/90 border-b border-[#F4F1EA]/10 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs font-mono text-[#E05A36] font-bold">
                       <Terminal className="w-3.5 h-3.5" />
-                      <span>
-                        {language === "en"
-                          ? project.code
-                          : project.code.replace("BUILD", "DESARROLLO")}
-                      </span>
+                      <span>{project.code[language]}</span>
                     </div>
 
                     {project.featuredMetric ? (
@@ -86,83 +86,102 @@ export function PersonalProjectsSection() {
                   {/* Body */}
                   <div className="p-6 sm:p-7 space-y-5">
                     <div>
-                      <h3 className="text-2xl font-semibold text-[#F4F1EA] tracking-tight mb-1.5">
+                      <h3 className="text-2xl sm:text-3xl font-semibold text-[#F4F1EA] tracking-tight mb-1.5">
                         {project.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#E05A36] font-medium leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#E05A36] font-medium leading-relaxed max-w-3xl">
                         {project.tagline[language]}
                       </p>
                     </div>
 
-                    {/* PAR Breakdown inside Personal Build */}
-                    <div className="space-y-3 p-4 bg-[#0B0B0A]/80 border border-[#F4F1EA]/10">
-                      <div>
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-[#E05A36] mb-1">
-                          {language === "en"
-                            ? "P // Problem & Hypothesis"
-                            : "P // Problema e Hipótesis"}
+                    <div
+                      className={
+                        isFeaturedFullWidth && hasImages
+                          ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+                          : "space-y-5"
+                      }
+                    >
+                      {/* PAR Breakdown inside Personal Build */}
+                      <div
+                        className={`space-y-3 p-4 bg-[#0B0B0A]/80 border border-[#F4F1EA]/10 ${
+                          isFeaturedFullWidth && hasImages ? "lg:col-span-6" : ""
+                        }`}
+                      >
+                        <div>
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-[#E05A36] mb-1">
+                            {language === "en"
+                              ? "P // Problem & Hypothesis"
+                              : "P // Problema e Hipótesis"}
+                          </div>
+                          <p className="text-xs text-[#A6A29A] leading-relaxed">
+                            {project.problemHypothesis[language]}
+                          </p>
                         </div>
-                        <p className="text-xs text-[#A6A29A] leading-relaxed">
-                          {project.problemHypothesis[language]}
-                        </p>
+
+                        <div className="pt-2.5 border-t border-[#F4F1EA]/[0.06]">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-[#F4F1EA] mb-1">
+                            {language === "en"
+                              ? "A // Spec-Driven Action & Architecture"
+                              : "A // Acción y Arquitectura (SDD)"}
+                          </div>
+                          <p className="text-xs text-[#A6A29A] leading-relaxed">
+                            {project.actionAndArchitecture[language]}
+                          </p>
+                        </div>
+
+                        <div className="pt-2.5 border-t border-[#F4F1EA]/[0.06]">
+                          <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-1">
+                            {language === "en"
+                              ? "R // Validated Output"
+                              : "R // Resultado y Validación"}
+                          </div>
+                          <p className="text-xs text-[#F4F1EA] leading-relaxed">
+                            {project.resultAndValidation[language]}
+                          </p>
+                        </div>
                       </div>
 
-                      <div className="pt-2.5 border-t border-[#F4F1EA]/[0.06]">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-[#F4F1EA] mb-1">
-                          {language === "en"
-                            ? "A // Spec-Driven Action & Architecture"
-                            : "A // Acción y Arquitectura (SDD)"}
-                        </div>
-                        <p className="text-xs text-[#A6A29A] leading-relaxed">
-                          {project.actionAndArchitecture[language]}
-                        </p>
-                      </div>
+                      {/* Right / Secondary Column: Visuals + Trade-off & Key Learning */}
+                      <div
+                        className={`space-y-4 ${
+                          isFeaturedFullWidth && hasImages ? "lg:col-span-6" : ""
+                        }`}
+                      >
+                        {hasImages ? (
+                          <div className="overflow-hidden border border-[#F4F1EA]/15 bg-[#0B0B0A] p-2">
+                            <div className="space-y-3">
+                              {project.images?.map((imgSrc, imgIdx) => (
+                                <Image
+                                  key={imgIdx}
+                                  src={imgSrc}
+                                  alt={`${project.title} screenshot ${imgIdx + 1}`}
+                                  width={1200}
+                                  height={750}
+                                  className="w-full h-auto object-cover"
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
 
-                      <div className="pt-2.5 border-t border-[#F4F1EA]/[0.06]">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-1">
-                          {language === "en"
-                            ? "R // Validated Output"
-                            : "R // Resultado y Validación"}
+                        {/* Trade-off & Key Learning Callouts */}
+                        <div className="space-y-2.5 text-xs">
+                          <div className="p-3 bg-[#121210] border border-[#F4F1EA]/10 flex items-start gap-2.5">
+                            <Scale className="w-3.5 h-3.5 text-[#E05A36] shrink-0 mt-0.5" />
+                            <span className="text-[#A6A29A] leading-relaxed">
+                              {project.tradeoffNote[language]}
+                            </span>
+                          </div>
+
+                          <div className="p-3 bg-[#121210] border border-[#F4F1EA]/10 flex items-start gap-2.5">
+                            <Lightbulb className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                            <span className="text-[#F4F1EA]/90 italic font-serif text-sm leading-snug">
+                              “{project.keyLearning[language]}”
+                            </span>
+                          </div>
                         </div>
-                        <p className="text-xs text-[#F4F1EA] leading-relaxed">
-                          {project.resultAndValidation[language]}
-                        </p>
                       </div>
                     </div>
-
-                    {/* Trade-off & Key Learning Callouts */}
-                    <div className="space-y-2.5 text-xs">
-                      <div className="p-3 bg-[#121210] border border-[#F4F1EA]/10 flex items-start gap-2.5">
-                        <Scale className="w-3.5 h-3.5 text-[#E05A36] shrink-0 mt-0.5" />
-                        <span className="text-[#A6A29A] leading-relaxed">
-                          {project.tradeoffNote[language]}
-                        </span>
-                      </div>
-
-                      <div className="p-3 bg-[#121210] border border-[#F4F1EA]/10 flex items-start gap-2.5">
-                        <Lightbulb className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
-                        <span className="text-[#F4F1EA]/90 italic font-serif text-sm leading-snug">
-                          “{project.keyLearning[language]}”
-                        </span>
-                      </div>
-                    </div>
-
-                    {hasImages ? (
-                      <div className=" overflow-hidden border border-[#F4F1EA]/10 bg-black/40 p-2">
-                        <div className="space-y-3">
-                          {project.images?.map((imgSrc, imgIdx) => (
-                            <Image
-                              key={imgIdx}
-                              src={imgSrc}
-                              alt={`${project.title} screenshot ${imgIdx + 1}`}
-                              width={800}
-                              height={450}
-                              className="w-full h-auto object-cover"
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
                   </div>
                 </div>
 

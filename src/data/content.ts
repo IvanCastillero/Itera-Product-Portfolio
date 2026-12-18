@@ -954,8 +954,60 @@ export const personalProjectsHeader: PersonalProjectsHeaderData = {
 
 export const personalProjects: PersonalProject[] = [
   {
+    id: "pocket-football",
+    code: {
+      en: "BUILD 01 // RETRO ARCADE GAME",
+      es: "DESARROLLO 01 // VIDEOJUEGO ARCADE",
+    },
+    title: "Pocket Football",
+    tagline: {
+      en: "A retro 5v5 arcade American football game built to practice AI-assisted development with Spec-Driven Development (SDD) and fulfill a lifelong dream of creating video games.",
+      es: "Un videojuego arcade retro de fútbol americano 5v5 construido para practicar desarrollo con IA aplicando Spec-Driven Development (SDD) y cumplir el sueño de crear videojuegos.",
+    },
+    problemHypothesis: {
+      en: "The challenge was twofold: put AI-assisted software development to the test on a real-time interactive system using disciplined Spec-Driven Development (SDD) instead of ad-hoc prompting, while fulfilling my personal dream of designing and shipping a video game.",
+      es: "El reto era doble: poner a prueba el desarrollo asistido por IA en un sistema interactivo en tiempo real aplicando Spec-Driven Development (SDD) con rigor—en lugar de improvisar con prompts—y al mismo tiempo cumplir mi sueño de diseñar y construir un videojuego.",
+    },
+    actionAndArchitecture: {
+      en: "Authored versioned game specifications (v0.4 → v0.8 → Godot 4.7 v2.0) covering deterministic 60 Hz simulation, swept continuous collisions, AI playbooks, 1P vs CPU / 2P local controls with Gamepad API, pixel-art sprites, and procedural chiptune audio. Validated core gameplay first in a zero-dependency HTML5 Canvas prototype before migrating to Godot 4.7.",
+      es: "Redacté especificaciones versionadas (v0.4 → v0.8 → Godot 4.7 v2.0) definiendo simulación determinista a 60 Hz, colisiones continuas, libro de jugadas de IA, modos 1P vs CPU y 2P local con mandos, sprites pixel-art y audio chiptune procedural. Validé primero la jugabilidad en un prototipo HTML5 Canvas sin dependencias antes de evolucionarlo a Godot 4.7.",
+    },
+    resultAndValidation: {
+      en: "Shipped a playable arcade game backed by formal acceptance test suites (T01–T45 in the web prototype and G01–G18 in Godot headless), live physics tuning lab, and full pixel-art visual polish—proving how structured PM specs guide AI agents through complex real-time systems.",
+      es: "Videojuego jugable respaldado por suites automatizadas de criterios de aceptación (T01–T45 en prototipo web y G01–G18 en Godot), laboratorio de parámetros en vivo y estética pixel-art completa, demostrando cómo especificaciones rigurosas de PM permiten dirigir agentes de IA en sistemas complejos.",
+    },
+    tradeoffNote: {
+      en: "Key Decision: Validated rules, physics, and feel in a zero-dependency HTML5 Canvas prototype first before investing in a native Godot 4.7 build.",
+      es: "Decisión de diseño: Validé primero las reglas, la física y la diversión en un prototipo ligero de HTML5 Canvas antes de dar el salto al motor nativo Godot 4.7.",
+    },
+    keyLearning: {
+      en: "Game development is one of the best stress tests for Spec-Driven Development: clear state machines, deterministic loops, and verifiable acceptance criteria turn an ambitious dream into playable software.",
+      es: "Crear un videojuego es una de las mejores pruebas de fuego para Spec-Driven Development: máquinas de estados claras, simulación determinista y criterios verificables convierten una idea ambiciosa en software jugable.",
+    },
+    stack: [
+      "Spec-Driven Development",
+      "Godot 4.7 (GDScript)",
+      "HTML5 Canvas",
+      "JavaScript (60 Hz Engine)",
+      "Gamepad API",
+      "Procedural Chiptune Audio",
+      "Pixel-Art Sprites",
+      "Automated Tests",
+    ],
+    liveUrl: "",
+    githubUrl: "",
+    featuredMetric: {
+      en: "SDD + AI Game Dev · HTML5 → Godot 4.7",
+      es: "Videojuego con IA + SDD · HTML5 → Godot 4.7",
+    },
+    images: ["/images/pocket-football.png"],
+  },
+  {
     id: "donny",
-    code: "BUILD 01 // DESKTOP APP",
+    code: {
+      en: "BUILD 02 // DESKTOP APP",
+      es: "DESARROLLO 02 // APP DE ESCRITORIO",
+    },
     title: "Donny: Study Companion",
     tagline: {
       en: "A gamified study companion for macOS that helps me stay consistent without it feeling like a chore.",
@@ -1002,7 +1054,10 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     id: "bill-splitter",
-    code: "BUILD 02 // MULTIMODAL AI",
+    code: {
+      en: "BUILD 03 // MULTIMODAL AI",
+      es: "DESARROLLO 03 // IA MULTIMODAL",
+    },
     title: "Bill Splitter CLI",
     tagline: {
       en: "A multimodal AI receipt splitter with zero-penny rounding leaks and proportional tax distribution.",
@@ -1047,7 +1102,10 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     id: "compound-engine",
-    code: "BUILD 03 // FINTECH SYSTEM",
+    code: {
+      en: "BUILD 04 // FINTECH SYSTEM",
+      es: "DESARROLLO 04 // SISTEMA FINANCIERO",
+    },
     title: "Personal Wealth & Compounding Engine",
     tagline: {
       en: "A local-first financial modeling system for tracking milestone objectives, expense telemetry, and deterministic compound wealth strategies.",
@@ -1090,7 +1148,10 @@ export const personalProjects: PersonalProject[] = [
   },
   {
     id: "media-telemetry",
-    code: "BUILD 04 // DATA ANALYTICS",
+    code: {
+      en: "BUILD 05 // DATA ANALYTICS",
+      es: "DESARROLLO 05 // ANALÍTICA DE DATOS",
+    },
     title: "Media Intelligence & Content Telemetry",
     tagline: {
       en: "A unified media telemetry engine and analytics platform for tracking and visualizing personal cinema, television, and anime consumption.",
