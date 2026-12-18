@@ -7,6 +7,7 @@ import {
   credentialsContent,
   productPillars,
 } from "@/data/content";
+import { RichText } from "@/components/RichText";
 
 export function AboutSection() {
   const { language } = useLanguage();
@@ -102,7 +103,7 @@ export function AboutSection() {
           {/* Right Column (7 cols): Editorial Quote, Narrative & 3 Principles */}
           <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between gap-8">
             <div className="flex flex-col gap-5">
-              <blockquote className="pl-5 border-l-2 border-[#95492C] font-display italic text-[24px] leading-[32px] md:text-[30px] md:leading-[38px] tracking-[-0.3px] font-normal text-[#1B1C19]">
+              <blockquote className="pl-5 border-l-2 border-[#95492C] font-display italic text-[24px] leading-[32px] md:text-[29px] md:leading-[38px] tracking-[-0.3px] font-normal text-[#1B1C19]">
                 “{aboutContent.leadQuote[language]}”
               </blockquote>
 
@@ -110,9 +111,9 @@ export function AboutSection() {
                 {aboutContent.paragraphs[language].map((paragraph, idx) => (
                   <p
                     key={idx}
-                    className="font-body text-[16px] leading-[27px] text-[#434843]"
+                    className="font-body text-[16px] leading-[27px] text-[#434843] text-justify hyphens-auto"
                   >
-                    {paragraph}
+                    <RichText text={paragraph} />
                   </p>
                 ))}
               </div>
@@ -131,8 +132,8 @@ export function AboutSection() {
                   <h3 className="font-headline text-[19px] leading-[26px] font-medium text-[#1B1C19]">
                     {pillar.title[language]}
                   </h3>
-                  <p className="font-body text-[13.5px] leading-[21px] text-[#434843]">
-                    {pillar.description[language]}
+                  <p className="font-body text-[13.5px] leading-[21px] text-[#434843] text-justify hyphens-auto">
+                    <RichText text={pillar.description[language]} />
                   </p>
                 </div>
               ))}

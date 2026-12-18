@@ -22,7 +22,7 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Iván Castillero — Product Manager | Data, Tech & Systems",
+  title: "Iván Castillero | Product Manager · Data, Tech & Systems",
   description:
     "Product Manager building digital products where data, technology, and people meet. Enterprise solutions, AI workflows, and Spec-Driven personal projects.",
   keywords: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Iván Castillero" }],
   openGraph: {
-    title: "Iván Castillero — Product Manager",
+    title: "Iván Castillero | Product Manager",
     description: "Building products where data, technology, and people meet.",
     type: "website",
     locale: "es_PA",

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { personalProjects, personalProjectsHeader } from "@/data/content";
+import { RichText } from "@/components/RichText";
 
 export function PersonalProjectsSection() {
   const { language } = useLanguage();
@@ -22,7 +23,7 @@ export function PersonalProjectsSection() {
     >
       <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-20 md:py-28">
         {/* Harmonious Centered Section Header */}
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-4 mb-16 md:mb-20">
+        <div className="max-w-3xl mx-auto flex flex-col items-center gap-4 mb-16 md:mb-20">
           <div className="flex items-center justify-center gap-3.5">
             <span className="h-px w-8 bg-[#C3C8C1]" aria-hidden="true" />
             <p className="font-mono text-[12px] uppercase tracking-[1.4px] text-[#273B2C]">
@@ -33,18 +34,16 @@ export function PersonalProjectsSection() {
             <span className="h-px w-8 bg-[#C3C8C1]" aria-hidden="true" />
           </div>
 
-          <h2 className="font-headline text-[30px] leading-[37px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19]">
-            {language === "en"
-              ? "Personal software built through Spec-Driven Development."
-              : "Software propio desarrollado mediante Spec-Driven Development."}
+          <h2 className="font-headline text-[30px] leading-[37px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19] text-center">
+            {personalProjectsHeader.title[language]}
           </h2>
 
-          <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[62ch]">
-            {personalProjectsHeader.description[language]}
+          <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[58ch] text-justify hyphens-auto">
+            <RichText text={personalProjectsHeader.description[language]} />
           </p>
         </div>
 
-        {/* Uniform Symmetrical Grid: All 5 Personal Projects Share Identical Format (5th Card Centered) */}
+        {/* Uniform Symmetrical Grid: All 5 Personal Projects Share Identical Lean Format */}
         <div className="flex flex-wrap justify-center gap-8">
           {personalProjects.map((project) => {
             const hasLiveUrl = Boolean(
@@ -73,25 +72,21 @@ export function PersonalProjectsSection() {
                     ) : null}
                   </div>
 
-                  {/* Uniform Editorial Body */}
-                  <div className="p-6 sm:p-7 flex flex-col gap-4">
+                  {/* Lean, Scannable Editorial Body */}
+                  <div className="p-6 sm:p-7 flex flex-col gap-3.5">
                     <h3 className="font-headline text-[26px] leading-[34px] font-medium text-[#1B1C19] tracking-[-0.2px]">
                       {project.title}
                     </h3>
 
-                    <p className="font-body text-[15px] leading-[24px] text-[#1B1C19]">
-                      {project.tagline[language]}
+                    <p className="font-body text-[15px] leading-[24px] text-[#434843] text-justify hyphens-auto">
+                      <RichText text={project.tagline[language]} />
                     </p>
 
-                    <p className="font-body text-[14px] leading-[23px] text-[#434843]">
-                      {project.problemHypothesis[language]}
+                    <p className="font-body text-[14px] leading-[23px] text-[#434843] text-justify hyphens-auto">
+                      <RichText text={project.actionAndArchitecture[language]} />
                     </p>
 
-                    <p className="font-body text-[14px] leading-[23px] text-[#434843]">
-                      {project.actionAndArchitecture[language]}
-                    </p>
-
-                    <div className="pt-1">
+                    <div className="pt-1.5">
                       <button
                         type="button"
                         onClick={() => toggleNote(project.id)}
@@ -101,11 +96,11 @@ export function PersonalProjectsSection() {
                         <span>
                           {isExpanded
                             ? language === "en"
-                              ? "Hide decision & outcome"
-                              : "Ocultar decisión y resultado"
+                              ? "Hide hypothesis & decision"
+                              : "Ocultar hipótesis y decisión"
                             : language === "en"
-                            ? "Design decision & outcome"
-                            : "Decisión de diseño y resultado"}
+                            ? "Hypothesis, decision & learning"
+                            : "Hipótesis, decisión y aprendizaje"}
                         </span>
                         <span className="font-mono text-[11px]">
                           {isExpanded ? "−" : "+"}
@@ -115,7 +110,10 @@ export function PersonalProjectsSection() {
 
                     {isExpanded ? (
                       <div className="pt-4 border-t border-[#C3C8C1] flex flex-col gap-3">
-                        <p className="font-body text-[14px] leading-[22px] text-[#1B1C19]">
+                        <p className="font-body text-[13.5px] leading-[22px] text-[#434843] text-justify hyphens-auto">
+                          <RichText text={project.problemHypothesis[language]} />
+                        </p>
+                        <p className="font-body text-[13.5px] leading-[22px] text-[#1B1C19] text-justify hyphens-auto">
                           {project.resultAndValidation[language]}
                         </p>
                         <p className="font-body text-[13px] leading-[21px] text-[#434843]">

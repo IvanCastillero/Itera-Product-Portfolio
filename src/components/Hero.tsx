@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { heroContent, portfolioImpact2026, siteMetadata } from "@/data/content";
+import { RichText } from "@/components/RichText";
 
 export function Hero() {
   const { language } = useLanguage();
@@ -12,7 +13,7 @@ export function Hero() {
     <>
       {/* Split Editorial Hero */}
       <section className="w-full border-b border-[#C3C8C1] bg-[#FBF9F4]">
-        <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
+        <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
           {/* Left Paper Column (7 cols) */}
           <div className="lg:col-span-7 px-6 md:px-12 py-12 md:py-16 flex flex-col justify-between gap-12">
             <div className="flex flex-col gap-6 max-w-2xl pt-2 md:pt-4">
@@ -30,8 +31,8 @@ export function Hero() {
                 </span>
               </h1>
 
-              <p className="font-body text-[17px] md:text-[18px] leading-[29px] md:leading-[30px] text-[#434843] max-w-[60ch]">
-                {heroContent.subtitle[language]}
+              <p className="font-body text-[17px] md:text-[18px] leading-[29px] md:leading-[30px] text-[#434843] max-w-[58ch] text-justify hyphens-auto">
+                <RichText text={heroContent.subtitle[language]} />
               </p>
 
               {/* Quiet Editorial Actions */}
@@ -61,10 +62,12 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Quiet Location & Availability Hairline Footer */}
+            {/* Quiet Location Hairline Footer (No availability tag) */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#C3C8C1] font-mono text-[12px] tracking-[0.6px] text-[#434843]">
               <span>{siteMetadata.location[language]}</span>
-              <span className="text-[#273B2C]">{heroContent.status[language]}</span>
+              <span className="text-[#737872]">
+                {language === "en" ? "Product & Systems" : "Producto y Sistemas"}
+              </span>
             </div>
           </div>
 
@@ -75,7 +78,7 @@ export function Hero() {
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EAE8E3]">
                   <Image
                     src="/images/ivan-portrait.jpg"
-                    alt="Iván Castillero — Product Manager"
+                    alt="Iván Castillero, Product Manager"
                     fill
                     priority
                     sizes="(max-width: 1024px) 90vw, 370px"
@@ -98,14 +101,14 @@ export function Hero() {
       </section>
 
       {/* =====================================================================
-          01 / MEASURABLE PORTFOLIO IMPACT — Centered Feng Shui Editorial Grid
+          01 / MEASURABLE PORTFOLIO IMPACT
           ===================================================================== */}
       <section
         id="impact"
         className="scroll-mt-20 max-w-[1320px] mx-auto px-6 md:px-12 py-20 md:py-28"
       >
         {/* Harmonious Centered Editorial Section Header */}
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-4 mb-14 md:mb-16">
+        <div className="max-w-3xl mx-auto flex flex-col items-center gap-4 mb-14 md:mb-16">
           <div className="flex items-center justify-center gap-3.5">
             <span className="h-px w-8 bg-[#C3C8C1]" aria-hidden="true" />
             <h2 className="font-mono text-[12px] leading-[16px] uppercase tracking-[1.4px] text-[#273B2C]">
@@ -116,18 +119,18 @@ export function Hero() {
             <span className="h-px w-8 bg-[#C3C8C1]" aria-hidden="true" />
           </div>
 
-          <p className="font-headline text-[30px] leading-[37px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19]">
+          <p className="font-headline text-[30px] leading-[37px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19] text-center">
             {language === "en"
-              ? "Verified financial, operational, and commercial outcomes—clearly separated from projected scale."
-              : "Resultados financieros, operativos y comerciales logrados—separados claramente del potencial a escala."}
+              ? "Verified operational outcomes, clearly separated from projected scale."
+              : "Resultados operativos y financieros logrados, separados del potencial a escala."}
           </p>
 
-          <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[60ch]">
-            {portfolioImpact2026.subtitle[language]}
+          <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[58ch] text-justify hyphens-auto">
+            <RichText text={portfolioImpact2026.subtitle[language]} />
           </p>
         </div>
 
-        {/* Perfectly Aligned 2×2 Architectural Ledger Grid (Zero Crooked Offsets) */}
+        {/* Perfectly Aligned 2×2 Architectural Ledger Grid */}
         <div className="border border-[#C3C8C1] bg-[#FBF9F4] grid grid-cols-1 md:grid-cols-2 mb-14">
           {/* Cell 1: Achieved Consolidated Savings */}
           <div className="p-8 md:p-10 border-b border-[#C3C8C1] md:border-r flex flex-col justify-between gap-4">
@@ -144,10 +147,14 @@ export function Hero() {
               {language === "en" ? "~US$75K–$80K/yr" : "~US$75K–$80K/año"}
             </span>
 
-            <p className="font-body text-[15px] leading-[24px] text-[#434843]">
-              {language === "en"
-                ? "~US$6K–$7K/month combined (~US$4K–$5K/month across initiatives led end-to-end plus ~US$2K–$2.5K/month in observability operations)."
-                : "~US$6K–$7K/mes combinados (~US$4K–$5K/mes en iniciativas lideradas de principio a fin más ~US$2K–$2.5K/mes en operaciones de observabilidad)."}
+            <p className="font-body text-[15px] leading-[24px] text-[#434843] text-justify hyphens-auto">
+              <RichText
+                text={
+                  language === "en"
+                    ? "**~US$6K–$7K/month** combined across __directly led initiatives__ (~US$4K–$5K/mo) and **co-led observability operations** (~US$2K–$2.5K/mo)."
+                    : "**~US$6K–$7K/mes** combinados entre __iniciativas lideradas de principio a fin__ (~US$4K–$5K/mes) y **operaciones co-lideradas** (~US$2K–$2.5K/mes)."
+                }
+              />
             </p>
           </div>
 
@@ -166,41 +173,49 @@ export function Hero() {
               {language === "en" ? "1,200+ hrs/mo" : "1.200+ hrs/mes"}
             </span>
 
-            <p className="font-body text-[15px] leading-[24px] text-[#434843]">
-              {language === "en"
-                ? "Engineering and agent capacity freed for high-value work (~80% fewer manual reporting hours, ~80 hrs/month in back office, and ~30% fewer observability agent hours)."
-                : "Capacidad de ingeniería y operación liberada para tareas de mayor valor (~80% menos horas manuales de reportes, ~80 hrs/mes en back-office y ~30% menos horas en observabilidad)."}
+            <p className="font-body text-[15px] leading-[24px] text-[#434843] text-justify hyphens-auto">
+              <RichText
+                text={
+                  language === "en"
+                    ? "Technical and support capacity freed for __higher-value work__: **~80% fewer manual reporting hours**, **~80 hrs/mo** in back office, and **~30% fewer** observability hours."
+                    : "Capacidad técnica y de soporte liberada para __tareas de mayor valor__: **~80% menos horas manuales**, **~80 hrs/mes** en back-office y **~30% menos** horas en observabilidad."
+                }
+              />
             </p>
           </div>
 
-          {/* Cell 3: Achieved Account Retention */}
+          {/* Cell 3: Strategic Discovery & Alignment (Honest framing) */}
           <div className="p-8 md:p-10 border-b md:border-b-0 md:border-r border-[#C3C8C1] flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] uppercase tracking-[1.1px] text-[#273B2C]">
                 {language === "en"
-                  ? "Achieved · Account Retention"
-                  : "Logrado · Retención de Cuenta"}
+                  ? "Achieved · Strategic Discovery"
+                  : "Logrado · Descubrimiento Estratégico"}
               </span>
               <span className="font-mono text-[11px] text-[#737872]">03</span>
             </div>
 
             <span className="font-display text-[38px] leading-[44px] md:text-[50px] md:leading-[56px] tracking-[-1px] text-[#1B1C19] tabular-nums">
-              ~US$9M+
+              {language === "en" ? "~10 Workshops" : "~10 Talleres"}
             </span>
 
-            <p className="font-body text-[15px] leading-[24px] text-[#434843]">
-              {language === "en"
-                ? "Strategic public-sector contract reinforced in Central America through executive prioritization workshops, alongside new B2B pipeline and service expansion across LATAM and Europe."
-                : "Contrato estratégico del sector público reforzado en Centroamérica mediante talleres ejecutivos de priorización, junto con nuevas oportunidades comerciales y expansión de servicios en Latinoamérica y Europa."}
+            <p className="font-body text-[15px] leading-[24px] text-[#434843] text-justify hyphens-auto">
+              <RichText
+                text={
+                  language === "en"
+                    ? "Supported **initiative discovery and roadmap prioritization** with leadership teams across strategic regional accounts (including public-sector accounts valued around __US$9M__)."
+                    : "Apoyé la **priorización y el descubrimiento de iniciativas** con comités directivos en cuentas clave de la región (incluyendo cuentas del sector público de alrededor de __US$9M__)."
+                }
+              />
             </p>
           </div>
 
-          {/* Cell 4: Projected Potential (Subtle Archival Tonal Shift + Terracotta Accent) */}
+          {/* Cell 4: Combined Portfolio Projected Potential (Open, multi-initiative) */}
           <div className="p-8 md:p-10 bg-[#F5F3EE]/70 flex flex-col justify-between gap-4">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] uppercase tracking-[1.1px] text-[#95492C]">
                 {language === "en"
-                  ? "Projected Potential · At Full Scale"
+                  ? "Projected Potential · Portfolio Scale"
                   : "Potencial Proyectado · A Escala"}
               </span>
               <span className="font-mono text-[11px] text-[#95492C]">04</span>
@@ -210,10 +225,14 @@ export function Hero() {
               {language === "en" ? "Up to ~US$200K+/yr" : "Hasta ~US$200K+/año"}
             </span>
 
-            <p className="font-body text-[15px] leading-[24px] text-[#434843]">
-              {language === "en"
-                ? "Up to ~US$18K/month annualized savings as Service Report Automation scales from ~50 active contracts to ~200+ contracts alongside active support and observability automations."
-                : "Hasta ~US$18K/mes al escalar la automatización de informes de ~50 contratos iniciales a ~200+ contratos, sumado a las automatizaciones de soporte y observabilidad."}
+            <p className="font-body text-[15px] leading-[24px] text-[#434843] text-justify hyphens-auto">
+              <RichText
+                text={
+                  language === "en"
+                    ? "Combined annualized savings potential (**up to ~US$18K/month**) across the __full portfolio of automation initiatives__ as active solutions expand to more enterprise contracts."
+                    : "Potencial combinado de ahorro anualizado (**hasta ~US$18K/mes**) sumando el __conjunto de iniciativas de automatización__ conforme escalan a más contratos empresariales."
+                }
+              />
             </p>
           </div>
         </div>
@@ -242,8 +261,8 @@ export function Hero() {
                     {account.metric[language]}
                   </span>
                 </div>
-                <p className="font-body text-[14px] leading-[22px] text-[#434843]">
-                  {account.description[language]}
+                <p className="font-body text-[14px] leading-[22px] text-[#434843] text-justify hyphens-auto">
+                  <RichText text={account.description[language]} />
                 </p>
               </div>
             ))}

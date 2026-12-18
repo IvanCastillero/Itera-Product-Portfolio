@@ -8,6 +8,7 @@ import {
   otherEnterpriseWork,
   talks,
 } from "@/data/content";
+import { RichText } from "@/components/RichText";
 
 export function EnterpriseSection() {
   const { language } = useLanguage();
@@ -26,8 +27,8 @@ export function EnterpriseSection() {
       className="border-t border-[#C3C8C1] bg-[#F5F3EE] scroll-mt-20"
     >
       <div className="max-w-[1320px] mx-auto px-6 md:px-12 py-20 md:py-28">
-        {/* Harmonious Centered Editorial Section Header (No Filter Clutter or Blank Voids) */}
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-4 mb-16 md:mb-20">
+        {/* Harmonious Centered Editorial Section Header */}
+        <div className="max-w-3xl mx-auto flex flex-col items-center gap-4 mb-16 md:mb-20">
           <div className="flex items-center justify-center gap-3.5">
             <span className="h-px w-8 bg-[#C3C8C1]" aria-hidden="true" />
             <p className="font-mono text-[12px] uppercase tracking-[1.4px] text-[#273B2C]">
@@ -38,19 +39,19 @@ export function EnterpriseSection() {
             <span className="h-px w-8 bg-[#C3C8C1]" aria-hidden="true" />
           </div>
 
-          <h2 className="font-headline text-[30px] leading-[37px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19]">
+          <h2 className="font-headline text-[30px] leading-[37px] md:text-[42px] md:leading-[50px] tracking-[-0.5px] font-normal text-[#1B1C19] text-center">
             {language === "en"
-              ? "Enterprise solutions delivered across Central America, the Caribbean, South America, and Europe."
-              : "Soluciones empresariales entregadas en Centroamérica, el Caribe, Sudamérica y Europa."}
+              ? "Enterprise solutions across Latin America, the Caribbean, and Europe."
+              : "Soluciones empresariales en Latinoamérica, el Caribe y Europa."}
           </h2>
 
-          <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[62ch]">
-            {enterpriseIntro[language]}
+          <p className="font-body text-[16px] leading-[26px] text-[#434843] max-w-[58ch] text-justify hyphens-auto">
+            <RichText text={enterpriseIntro[language]} />
           </p>
         </div>
 
-        {/* Balanced Full-Height Architectural Folio Spreads */}
-        <div className="flex flex-col gap-10 md:gap-12">
+        {/* Balanced Full-Height Architectural Folio Spreads (Leaner, Zero Repetition) */}
+        <div className="flex flex-col gap-10">
           {enterpriseProjects.map((project, idx) => {
             const isExpanded = Boolean(expandedIds[project.id]);
             const isFlipped = idx % 2 === 1;
@@ -80,17 +81,17 @@ export function EnterpriseSection() {
                   </div>
                 </div>
 
-                {/* Equal-Height 2-Column Split (Edge-to-Edge Hairline Alignment) */}
+                {/* Equal-Height 2-Column Split */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#C3C8C1]">
-                  {/* Narrative Column (6 cols) */}
+                  {/* Narrative Column (5 cols) */}
                   <div
-                    className={`lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6 ${
+                    className={`lg:col-span-5 p-7 sm:p-8 flex flex-col justify-between gap-6 ${
                       isFlipped ? "lg:order-2" : "lg:order-1"
                     }`}
                   >
                     <div className="flex flex-col gap-4">
                       <div>
-                        <h3 className="font-headline text-[26px] sm:text-[30px] leading-[34px] sm:leading-[38px] font-medium text-[#1B1C19] tracking-[-0.25px] mb-1.5">
+                        <h3 className="font-headline text-[26px] sm:text-[29px] leading-[34px] font-medium text-[#1B1C19] tracking-[-0.25px] mb-1.5">
                           {project.title[language]}
                         </h3>
                         <p className="font-mono text-[12px] leading-[18px] text-[#273B2C]">
@@ -102,49 +103,50 @@ export function EnterpriseSection() {
                         {project.highlights[language].map((hl, hIdx) => (
                           <li
                             key={hIdx}
-                            className="font-body text-[15px] leading-[24px] text-[#434843] pl-4 border-l border-[#C3C8C1]"
+                            className="font-body text-[14.5px] leading-[24px] text-[#434843] pl-3.5 border-l border-[#C3C8C1] text-justify hyphens-auto"
                           >
-                            {hl}
+                            <RichText text={hl} />
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="pt-4 border-t border-[#C3C8C1]/70 flex flex-wrap items-center justify-between gap-4">
-                      <button
-                        type="button"
-                        onClick={() => toggleDossier(project.id)}
-                        aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-2 pb-0.5 font-body text-[14px] font-medium text-[#273B2C] border-b border-[#273B2C] hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms] cursor-pointer"
-                      >
-                        <span>
-                          {isExpanded
-                            ? language === "en"
-                              ? "Hide PM trade-off & discovery note"
-                              : "Ocultar decisión PM y descubrimiento"
-                            : language === "en"
-                            ? "PM trade-off & discovery note"
-                            : "Decisión PM y descubrimiento"}
-                        </span>
-                        <span className="font-mono text-[11px]">
-                          {isExpanded ? "−" : "+"}
-                        </span>
-                      </button>
-
+                    <div className="pt-4 border-t border-[#C3C8C1]/70 flex flex-col gap-3">
                       <p className="font-mono text-[11px] text-[#737872]">
-                        {project.frameworks.slice(0, 3).join(" · ")}
+                        {project.frameworks.join(" · ")}
                       </p>
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => toggleDossier(project.id)}
+                          aria-expanded={isExpanded}
+                          className="inline-flex items-center gap-2 pb-0.5 font-body text-[13.5px] font-medium text-[#273B2C] border-b border-[#273B2C] hover:text-[#95492C] hover:border-[#95492C] transition-colors duration-[240ms] cursor-pointer"
+                        >
+                          <span>
+                            {isExpanded
+                              ? language === "en"
+                                ? "Hide PM trade-off & discovery note"
+                                : "Ocultar decisión PM y descubrimiento"
+                              : language === "en"
+                              ? "PM trade-off & discovery note"
+                              : "Decisión PM y descubrimiento"}
+                          </span>
+                          <span className="font-mono text-[11px]">
+                            {isExpanded ? "−" : "+"}
+                          </span>
+                        </button>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Metrics & PAR Column (6 cols) */}
+                  {/* Metrics & Concise PAR Column (7 cols) */}
                   <div
-                    className={`lg:col-span-6 p-7 sm:p-9 bg-[#FBF9F4] flex flex-col justify-between gap-6 ${
+                    className={`lg:col-span-7 p-7 sm:p-8 bg-[#FBF9F4] flex flex-col justify-between gap-6 ${
                       isFlipped ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
                     {/* 3 Aligned Key Metrics */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pb-6 border-b border-[#C3C8C1]">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pb-5 border-b border-[#C3C8C1]">
                       {project.keyMetrics.map((km, mIdx) => (
                         <div key={mIdx} className="flex flex-col gap-1">
                           <span
@@ -170,14 +172,14 @@ export function EnterpriseSection() {
                       ))}
                     </div>
 
-                    {/* Crisp Hairline PAR Rows */}
+                    {/* Concise Hairline PAR Rows */}
                     <div className="flex flex-col divide-y divide-[#C3C8C1]/70">
                       <div className="pb-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
                         <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.8px] text-[#95492C]">
                           {language === "en" ? "Problem" : "Problema"}
                         </span>
-                        <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#434843]">
-                          {project.problem[language]}
+                        <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#434843] text-justify hyphens-auto">
+                          <RichText text={project.problem[language]} />
                         </p>
                       </div>
 
@@ -185,8 +187,8 @@ export function EnterpriseSection() {
                         <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.8px] text-[#1B1C19]">
                           {language === "en" ? "Action" : "Acción"}
                         </span>
-                        <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#434843]">
-                          {project.action[language]}
+                        <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#434843] text-justify hyphens-auto">
+                          <RichText text={project.action[language]} />
                         </p>
                       </div>
 
@@ -194,8 +196,8 @@ export function EnterpriseSection() {
                         <span className="sm:col-span-3 font-mono text-[11px] uppercase tracking-[0.8px] text-[#273B2C]">
                           {language === "en" ? "Result" : "Resultado"}
                         </span>
-                        <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#1B1C19] font-medium">
-                          {project.resultSummary[language]}
+                        <p className="sm:col-span-9 font-body text-[14px] leading-[22px] text-[#1B1C19] text-justify hyphens-auto">
+                          <RichText text={project.resultSummary[language]} />
                         </p>
                       </div>
                     </div>
@@ -211,7 +213,7 @@ export function EnterpriseSection() {
                           ? "Goal & Discovery"
                           : "Objetivo y Descubrimiento"}
                       </p>
-                      <p className="font-body text-[14px] leading-[22px] text-[#434843]">
+                      <p className="font-body text-[14px] leading-[22px] text-[#434843] text-justify hyphens-auto">
                         {project.dossier.goal[language]}{" "}
                         {project.dossier.researchAndDiscovery[language]}
                       </p>
@@ -229,9 +231,9 @@ export function EnterpriseSection() {
                             (decision, dIdx) => (
                               <li
                                 key={dIdx}
-                                className="font-body text-[14px] leading-[22px] text-[#1B1C19]"
+                                className="font-body text-[14px] leading-[22px] text-[#434843] pl-3.5 border-l border-[#C3C8C1] text-justify hyphens-auto"
                               >
-                                — {decision}
+                                <RichText text={decision} />
                               </li>
                             )
                           )}
@@ -271,8 +273,8 @@ export function EnterpriseSection() {
                 <h3 className="font-headline text-[20px] leading-[28px] font-medium text-[#1B1C19]">
                   {item.title[language]}
                 </h3>
-                <p className="font-body text-[14px] leading-[22px] text-[#434843]">
-                  {item[language]}
+                <p className="font-body text-[14px] leading-[22px] text-[#434843] text-justify hyphens-auto">
+                  <RichText text={item[language]} />
                 </p>
               </div>
             ))}
@@ -285,8 +287,8 @@ export function EnterpriseSection() {
             <p className="font-mono text-[11px] uppercase tracking-[1.1px] text-[#273B2C]">
               {talks.title[language]}
             </p>
-            <p className="font-body text-[15px] leading-[25px] text-[#434843] max-w-[54ch]">
-              {talks.intro[language]}
+            <p className="font-body text-[15px] leading-[25px] text-[#434843] max-w-[52ch] text-justify hyphens-auto">
+              <RichText text={talks.intro[language]} />
             </p>
           </div>
 
